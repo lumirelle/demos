@@ -1,0 +1,20 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[env]
+_.path = ['{{config_root}}/node_modules/.bin']
+
+[tasks.dev]
+description = 'Start the Vite development server.'
+run = 'vite'
+
+[tasks.build]
+description = 'Build the app for production.'
+run = 'vite build'
+
+[tasks.check]
+description = 'Type-check the app.'
+run = 'tsc --noEmit'
+
+[tasks.start]
+description = 'Preview the production build.'
+run = 'vite preview'

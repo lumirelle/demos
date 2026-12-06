@@ -1,0 +1,17 @@
+{
+  "name": "@code-splitting/vue",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "vue": "catalog:vue",
+    "vue-router": "catalog:vue"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:types",
+    "@vitejs/plugin-vue": "catalog:build",
+    "typescript": "catalog:types",
+    "vite": "catalog:build",
+    "vue-tsc": "catalog:vue"
+  }
+}

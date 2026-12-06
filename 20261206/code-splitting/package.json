@@ -1,0 +1,43 @@
+{
+  "name": "code-splitting",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "nub@0.11.3",
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.11.3",
+      "onFail": "ignore"
+    }
+  },
+  "workspaces": {
+    "packages": [
+      "vue",
+      "react"
+    ],
+    "catalogs": {
+      "build": {
+        "@vitejs/plugin-react": "^6.3.1",
+        "@vitejs/plugin-vue": "^6.1.1",
+        "vite": "^8.4.1"
+      },
+      "react": {
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-router": "^8.5.3"
+      },
+      "types": {
+        "@types/node": "^26.6.11",
+        "typescript": "npm:typescript-native-bridge@^6.0.3-bridge.22.tsgo.7.0.2"
+      },
+      "vue": {
+        "vue": "^3.5.47",
+        "vue-router": "^5.6.1",
+        "vue-tsc": "^3.4.0"
+      }
+    }
+  }
+}

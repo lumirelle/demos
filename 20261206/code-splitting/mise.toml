@@ -1,0 +1,43 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+monorepo_root = true
+
+[tools]
+# Environments
+node = 'latest'
+nub = 'latest'
+
+[deps.nub]
+description = 'Automatically install Node.js dependencies via nub.'
+sources = ['mise.toml', 'mise.lock', 'package.json', 'nub.lock']
+outputs = ['node_modules/']
+run = 'nub pm pin && nub install'
+auto = true
+
+[monorepo]
+config_roots = ['vue', 'react']
+# Keep a single lockfile for the whole monorepo.
+lockfile = true
+
+[env]
+_.path = ['{{config_root}}/node_modules/.bin']
+
+[tasks.dev]
+description = 'Run both apps with hot reloading.'
+# All tasks in parallel.
+run = { tasks = ['//vue:dev', '//react:dev'] }
+
+[tasks.build]
+description = 'Build both apps for production.'
+# All tasks in parallel.
+run = { tasks = ['//vue:build', '//react:build'] }
+
+[tasks.check]
+description = 'Type-check both apps.'
+# All tasks in parallel.
+run = { tasks = ['//vue:check', '//react:check'] }
+
+[tasks.start]
+description = 'Preview both production builds.'
+# All tasks in parallel.
+run = { tasks = ['//vue:start', '//react:start'] }

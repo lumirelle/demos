@@ -1,0 +1,30 @@
+import { useState } from 'react'
+import { formatMessage } from '../modules/message'
+
+export default function Home() {
+  const [count, setCount] = useState(0)
+  const [lazyMessage, setLazyMessage] = useState('')
+
+  async function loadLazyModule() {
+    const { message } = await import('../modules/lazy')
+    setLazyMessage(message)
+  }
+
+  return (
+    <section>
+      <h2>Home</h2>
+      <p>{formatMessage('Home')}</p>
+      <p>
+        <button type="button" onClick={() => setCount(count + 1)}>
+          count is {count}
+        </button>
+      </p>
+      <p>
+        <button type="button" onClick={loadLazyModule}>
+          Load async module
+        </button>
+      </p>
+      {lazyMessage && <p>{lazyMessage}</p>}
+    </section>
+  )
+}
