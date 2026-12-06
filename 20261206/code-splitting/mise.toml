@@ -37,6 +37,10 @@ description = 'Build both apps with their code-splitting configs.'
 # All tasks in parallel.
 run = { tasks = ['//vue:build:code-splitting', '//react:build:code-splitting'] }
 
+[tasks.compare]
+description = 'Build every variant and regenerate results.md.'
+run = 'nub scripts/compare-chunks.ts'
+
 [tasks.check]
 description = 'Type-check both apps.'
 # All tasks in parallel.

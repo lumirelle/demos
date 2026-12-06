@@ -7,10 +7,12 @@ React, for exploring manual chunk splitting with Vite.
 
 ```
 code-splitting/
-├── vue/            # @code-splitting/vue
-├── react/          # @code-splitting/react
-├── tsconfig.json   # Shared compiler options
-├── mise.toml       # Tools + monorepo tasks
+├── vue/                      # @code-splitting/vue
+├── react/                    # @code-splitting/react
+├── scripts/compare-chunks.ts # Build both variants and write results.md
+├── results.md                # Generated chunk comparison
+├── tsconfig.json             # Shared compiler options
+├── mise.toml                 # Tools + monorepo tasks
 └── package.json
 ```
 
@@ -27,7 +29,8 @@ anything from the default config. Minification, assets layout and other output-a
 build settings stay at Vite defaults in both files, so the split vs. non-split comparison
 is fair. The code-splitting config adds Rolldown `codeSplitting.groups` (framework /
 echarts / vendor / source) and uses its own output dir (`dist/code-splitting/`) and ports
-(dev `5273` / `5274`, preview `4273` / `4274`).
+(dev `5273` / `5274`, preview `4273` / `4274`). Run `mise compare` to rebuild
+every variant and regenerate `results.md`.
 
 ## Getting started
 
@@ -43,6 +46,7 @@ mise dev
 | `mise dev` | Run both dev servers (`//vue:dev`, `//react:dev`) |
 | `mise build` | Build both apps |
 | `mise build:code-splitting` | Build both apps with the code-splitting configs |
+| `mise compare` | Build every variant and regenerate `results.md` |
 | `mise check` | Type-check both apps |
 | `mise start` | Preview both production builds |
 | `mise start:code-splitting` | Preview the code-splitting builds |
