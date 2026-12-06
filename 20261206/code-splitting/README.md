@@ -13,12 +13,12 @@ Manual code splitting has one real performance benefit and three costs.
   content-hashed chunks. When application code changes, those chunks keep the
   same hash, so repeat visitors and CDNs can reuse them. It also narrows cache
   invalidation: changing one module no longer invalidates a large shared chunk.
+  This benefit only materializes with repeat visits and frequent deployments.
 
 **Costs**
 
 - **More, smaller chunks.** Every extra chunk is an extra request and reduces
-  cross-chunk compression; total gzip size can grow slightly. The benefit only
-  materializes with repeat visits and frequent deployments.
+  cross-chunk compression; total gzip size can grow slightly.
 - **Unused code if grouping is too broad.** Without `minShareCount` (or equally
   careful boundaries), a vendor/shared group can pull page-specific modules into
   a chunk loaded by every page. The `es-toolkit` check in this repo shows both
