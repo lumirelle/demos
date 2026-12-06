@@ -28,8 +28,8 @@ Manual code splitting has one real performance benefit and three costs.
 - **More configuration to maintain.** Manual groups can also change module
   execution order, so behavior needs re-checking after group changes.
 
-It does not reduce total bundle size or initial page load; those come from
-removing code and lazy-loading routes, not from grouping chunks.
+**NOTICE: It does not reduce total bundle size or initial page load; those come from
+removing code and lazy-loading routes, not from grouping chunks.**
 
 ## Layout
 
