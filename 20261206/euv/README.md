@@ -9,7 +9,6 @@
 [![Status](https://img.shields.io/badge/status-active-success.svg)](.)
 [![GitHub Issues](https://img.shields.io/github/issues/lumirelle/euv.svg)](https://github.com/lumirelle/euv/issues)
 [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/lumirelle/euv.svg)](https://github.com/lumirelle/euv/pulls)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](/LICENSE)
 
 </div>
 
