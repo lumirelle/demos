@@ -32,6 +32,11 @@ description = 'Build both apps for production.'
 # All tasks in parallel.
 run = { tasks = ['//vue:build', '//react:build'] }
 
+[tasks."build:code-splitting"]
+description = 'Build both apps with their code-splitting configs.'
+# All tasks in parallel.
+run = { tasks = ['//vue:build:code-splitting', '//react:build:code-splitting'] }
+
 [tasks.check]
 description = 'Type-check both apps.'
 # All tasks in parallel.
@@ -41,3 +46,8 @@ run = { tasks = ['//vue:check', '//react:check'] }
 description = 'Preview both production builds.'
 # All tasks in parallel.
 run = { tasks = ['//vue:start', '//react:start'] }
+
+[tasks."start:code-splitting"]
+description = 'Preview both code-splitting builds.'
+# All tasks in parallel.
+run = { tasks = ['//vue:start:code-splitting', '//react:start:code-splitting'] }

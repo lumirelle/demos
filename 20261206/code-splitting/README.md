@@ -20,6 +20,15 @@ Each app has two lazy routes plus a minimal ECharts build (bar chart + canvas re
 that both views import. Together with the shared `message` module this already produces
 a ~540 kB shared chunk, which is the starting point for the manual splitting experiments.
 
+## Code-splitting config
+
+Each app has an independent `vite.code-splitting.config.ts`; it does not import
+anything from the default config. Minification, assets layout and other output-affecting
+build settings stay at Vite defaults in both files, so the split vs. non-split comparison
+is fair. The code-splitting config adds Rolldown `codeSplitting.groups` (framework /
+echarts / vendor / source) and uses its own output dir (`dist/code-splitting/`) and ports
+(dev `5273` / `5274`, preview `4273` / `4274`).
+
 ## Getting started
 
 ```sh
@@ -33,12 +42,15 @@ mise dev
 | --- | --- |
 | `mise dev` | Run both dev servers (`//vue:dev`, `//react:dev`) |
 | `mise build` | Build both apps |
+| `mise build:code-splitting` | Build both apps with the code-splitting configs |
 | `mise check` | Type-check both apps |
 | `mise start` | Preview both production builds |
+| `mise start:code-splitting` | Preview the code-splitting builds |
 | `mise //vue:dev` | Run only the Vue app |
 | `mise //react:dev` | Run only the React app |
 
 Default ports: Vue on `5173` (preview `4173`), React on `5174` (preview `4174`).
+The code-splitting previews use `4273` for Vue and `4274` for React.
 
 ## Notes
 
