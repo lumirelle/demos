@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "echarts": "catalog:chart",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "react-router": "catalog:react"

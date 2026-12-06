@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import echarts from '../modules/echarts'
 import { formatMessage } from '../modules/message'
 
 const count = ref(0)
@@ -15,6 +16,7 @@ async function loadLazyModule() {
   <section>
     <h2>Home</h2>
     <p>{{ formatMessage('Home') }}</p>
+    <p>ECharts v{{ echarts.version }}</p>
     <p>
       <button type="button" @click="count++">
         count is {{ count }}

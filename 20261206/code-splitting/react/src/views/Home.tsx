@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import echarts from '../modules/echarts'
 import { formatMessage } from '../modules/message'
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
     <section>
       <h2>Home</h2>
       <p>{formatMessage('Home')}</p>
+      <p>ECharts v{echarts.version}</p>
       <p>
         <button type="button" onClick={() => setCount(count + 1)}>
           count is {count}

@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
+    "echarts": "catalog:chart",
     "vue": "catalog:vue",
     "vue-router": "catalog:vue"
   },

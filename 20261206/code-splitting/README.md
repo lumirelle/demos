@@ -14,6 +14,12 @@ code-splitting/
 └── package.json
 ```
 
+## What's inside
+
+Each app has two lazy routes plus a minimal ECharts build (bar chart + canvas renderer)
+that both views import. Together with the shared `message` module this already produces
+a ~540 kB shared chunk, which is the starting point for the manual splitting experiments.
+
 ## Getting started
 
 ```sh
