@@ -207,6 +207,13 @@ function modulesOf(analysis: VariantAnalysis, page: string): string {
   return modules.length > 0 ? modules.join(', ') : 'none'
 }
 
+function variantLabel(name: string): string {
+  return name.replace(
+    /(^|-)([a-z])/g,
+    (_match: string, separator: string, character: string) => separator + character.toUpperCase(),
+  )
+}
+
 function hasModule(analysis: VariantAnalysis, page: string, module: string): boolean {
   return (analysis.pages.get(page)?.modules ?? []).some((loaded) => loaded.includes(module))
 }
@@ -216,7 +223,7 @@ const analyses = apps.flatMap((app) =>
 )
 
 const markdown: string[] = [
-  '# es-toolkit unused code check',
+  '# es-toolkit Unused-Code Check',
   '',
   '> Generated file: run `mise verify:unused` to regenerate it.',
   '',
@@ -247,7 +254,7 @@ for (const analysis of analyses) {
 for (const analysis of analyses) {
   markdown.push(
     '',
-    `<details><summary>${analysis.app} / ${analysis.variant} reachable chunks</summary>`,
+    `<details><summary>${analysis.app} / ${variantLabel(analysis.variant)} Reachable Chunks</summary>`,
     '',
     '| Page | Reachable chunks |',
     '| --- | --- |',

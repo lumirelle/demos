@@ -1,8 +1,8 @@
-# es-toolkit unused code check
+# es-toolkit Unused-Code Check
 
 > Generated file: run `mise verify:unused` to regenerate it.
 
-Generated on 2026-12-06T10:03:29.105Z.
+Generated on 2026-12-06T10:21:22.650Z.
 
 Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both import the shared `sum`. Both are lazy routes, so each page should only load its own helper plus the shared `sum`. The check builds every variant with source maps + a manifest, then walks each page's reachable chunks and their source maps.
 
@@ -15,7 +15,7 @@ Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both impo
 | React | default | dist/array/chunk.mjs, dist/math/sum.mjs | dist/math/sum.mjs, dist/string/kebabCase.mjs, dist/string/words.mjs | yes | none |
 | React | code-splitting | dist/array/chunk.mjs, dist/math/sum.mjs | dist/math/sum.mjs, dist/string/kebabCase.mjs, dist/string/words.mjs | yes | none |
 
-<details><summary>Vue / default reachable chunks</summary>
+<details><summary>Vue / Default Reachable Chunks</summary>
 
 | Page | Reachable chunks |
 | --- | --- |
@@ -24,7 +24,7 @@ Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both impo
 
 </details>
 
-<details><summary>Vue / code-splitting reachable chunks</summary>
+<details><summary>Vue / Code-Splitting Reachable Chunks</summary>
 
 | Page | Reachable chunks |
 | --- | --- |
@@ -33,7 +33,7 @@ Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both impo
 
 </details>
 
-<details><summary>React / default reachable chunks</summary>
+<details><summary>React / Default Reachable Chunks</summary>
 
 | Page | Reachable chunks |
 | --- | --- |
@@ -42,7 +42,7 @@ Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both impo
 
 </details>
 
-<details><summary>React / code-splitting reachable chunks</summary>
+<details><summary>React / Code-Splitting Reachable Chunks</summary>
 
 | Page | Reachable chunks |
 | --- | --- |

@@ -46,7 +46,7 @@ code-splitting/
 └── package.json
 ```
 
-## What's inside
+## What's Inside
 
 Each app has two lazy routes plus a minimal ECharts build (bar chart + canvas renderer)
 that both views import. Together with the shared `message` module this already produces
@@ -57,13 +57,13 @@ shared `sum`. This mixes shared and page-specific helpers from the same package,
 makes it possible to check whether manual chunking pulls one page's helper into a chunk
 loaded by the other page.
 
-## Unused-code check
+## Unused-Code Check
 
 Run `mise verify:unused` to build every variant with source maps and a manifest, walk each
 page's reachable chunks, and list the es-toolkit modules it actually loads. The result is
 written to `unused.md`; the task exits non-zero if a page loads the other page's helper.
 
-## Code-splitting config
+## Code-Splitting Config
 
 Each app has an independent `vite.code-splitting.config.ts`; it does not import
 anything from the default config. Minification, assets layout and other output-affecting
@@ -73,7 +73,7 @@ echarts / vendor / source) and uses its own output dir (`dist/code-splitting/`) 
 (dev `5273` / `5274`, preview `4273` / `4274`). Run `mise compare` to rebuild
 every variant and regenerate `results.md`.
 
-## Getting started
+## Getting Started
 
 ```sh
 mise install

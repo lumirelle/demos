@@ -1,8 +1,8 @@
-# Chunk splitting comparison
+# Chunk Splitting Comparison
 
 > Generated file: run `mise compare` to regenerate it.
 
-Generated on 2026-12-06T10:03:35.370Z.
+Generated on 2026-12-06T10:21:19.763Z.
 
 Both variants use the same production settings (minification on, default assets layout). Only chunking, the output directory and the preview ports differ. Gzip sizes are computed with Node's `zlib.gzipSync`.
 
@@ -26,7 +26,7 @@ Both variants use the same production settings (minification on, default assets 
 | Total raw | 633.07 kB | 633.67 kB |
 | Total gzip | 219.32 kB | 219.95 kB |
 
-### Chunk comparison
+### Chunk Comparison
 
 | Chunk | Default raw | Default gzip | Split raw | Split gzip | Delta gzip |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ Both variants use the same production settings (minification on, default assets 
 | vendor.js | n/a | n/a | 0.08 kB | 0.10 kB | n/a |
 | lazy.js | 0.06 kB | 0.08 kB | 0.06 kB | 0.08 kB | +0.00 kB |
 
-<details><summary>default output (7 files)</summary>
+<details><summary>Default Output (7 files)</summary>
 
 | File | Raw | Gzip |
 | --- | ---: | ---: |
@@ -56,7 +56,7 @@ Both variants use the same production settings (minification on, default assets 
 
 </details>
 
-<details><summary>code-splitting output (10 files)</summary>
+<details><summary>Code-Splitting Output (10 files)</summary>
 
 | File | Raw | Gzip |
 | --- | ---: | ---: |
@@ -84,7 +84,7 @@ Both variants use the same production settings (minification on, default assets 
 | Total raw | 801.74 kB | 802.46 kB |
 | Total gzip | 266.22 kB | 267.04 kB |
 
-### Chunk comparison
+### Chunk Comparison
 
 | Chunk | Default raw | Default gzip | Split raw | Split gzip | Delta gzip |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -100,7 +100,7 @@ Both variants use the same production settings (minification on, default assets 
 | vendor.js | n/a | n/a | 0.08 kB | 0.10 kB | n/a |
 | lazy.js | 0.06 kB | 0.08 kB | 0.06 kB | 0.08 kB | +0.00 kB |
 
-<details><summary>default output (7 files)</summary>
+<details><summary>Default Output (7 files)</summary>
 
 | File | Raw | Gzip |
 | --- | ---: | ---: |
@@ -114,7 +114,7 @@ Both variants use the same production settings (minification on, default assets 
 
 </details>
 
-<details><summary>code-splitting output (11 files)</summary>
+<details><summary>Code-Splitting Output (11 files)</summary>
 
 | File | Raw | Gzip |
 | --- | ---: | ---: |

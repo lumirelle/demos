@@ -60,6 +60,13 @@ function formatKb(bytes: number): string {
   return `${kb.format(bytes / 1000)} kB`
 }
 
+function variantLabel(name: string): string {
+  return name.replace(
+    /(^|-)([a-z])/g,
+    (_match: string, separator: string, character: string) => separator + character.toUpperCase(),
+  )
+}
+
 function chunkName(file: string): string {
   return path.basename(file).replace(/-[A-Za-z0-9_-]{8}(\.[A-Za-z0-9]+)$/i, '$1')
 }
@@ -161,7 +168,7 @@ const results = apps.map((app) => ({
 }))
 
 const markdown: string[] = [
-  '# Chunk splitting comparison',
+  '# Chunk Splitting Comparison',
   '',
   '> Generated file: run `mise compare` to regenerate it.',
   '',
@@ -210,7 +217,7 @@ for (const { app, builds } of results) {
     `| Total raw | ${formatKb(baseTotals.totalRaw)} | ${formatKb(splitTotals.totalRaw)} |`,
     `| Total gzip | ${formatKb(baseTotals.totalGzip)} | ${formatKb(splitTotals.totalGzip)} |`,
     '',
-    '### Chunk comparison',
+    '### Chunk Comparison',
     '',
     '| Chunk | Default raw | Default gzip | Split raw | Split gzip | Delta gzip |',
     '| --- | ---: | ---: | ---: | ---: | ---: |',
@@ -243,7 +250,7 @@ for (const { app, builds } of results) {
   for (const build of builds) {
     markdown.push(
       '',
-      `<details><summary>${build.variant.name} output (${build.assets.length} files)</summary>`,
+      `<details><summary>${variantLabel(build.variant.name)} Output (${build.assets.length} files)</summary>`,
       '',
       '| File | Raw | Gzip |',
       '| --- | ---: | ---: |',
