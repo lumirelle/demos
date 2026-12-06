@@ -31,7 +31,8 @@ How to getting started.
 
 ### Prerequisites
 
-Live preview extension for vscode.
+A modern browser. Both pages open directly from the filesystem — no build step,
+development server, or editor extension is needed.
 
 ## Usage
 
