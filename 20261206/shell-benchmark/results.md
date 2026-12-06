@@ -1,5 +1,5 @@
 | Command | Mean Wall Time [ms] | Change | Factor |
 |:---|---:|---:|:---|
-| `nu -c exit` | 27.9 ± 2.3 |  |  |
-| `elvish -c exit` | 17.4 ± 1.4 | -37.8% | (1.6x faster) |
-| `xonsh -c pass` | 281.3 ± 11.8 | +908.9% | (10.1x slower) |
+| `nu -n -c exit` | 23.9 ± 0.3 |  |  |
+| `elvish -norc -c exit` | 16.4 ± 0.2 | -31.4% | (1.5x faster) |
+| `xonsh --no-rc -c pass` | 283.8 ± 15.9 | +1085.2% | (11.9x slower) |
