@@ -42,6 +42,10 @@ catalogs:
     typescript:
       specifier: npm:typescript-native-bridge@^6.0.3-bridge.22.tsgo.7.0.2
       version: 6.0.3-bridge.22.tsgo.7.0.2
+  utils:
+    es-toolkit:
+      specifier: ^1.53.2
+      version: 1.53.2
   vue:
     vue:
       specifier: ^3.5.47
@@ -62,6 +66,9 @@ importers:
       echarts:
         specifier: catalog:chart
         version: 6.1.0
+      es-toolkit:
+        specifier: catalog:utils
+        version: 1.53.2
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -96,6 +103,9 @@ importers:
       echarts:
         specifier: catalog:chart
         version: 6.1.0
+      es-toolkit:
+        specifier: catalog:utils
+        version: 1.53.2
       vue:
         specifier: catalog:vue
         version: 3.5.47(typescript@6.0.3)
@@ -472,6 +482,9 @@ packages:
   entities@7.0.1:
     resolution: {integrity: sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==}
     engines: {node: '>=0.12'}
+
+  es-toolkit@1.53.2:
+    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
 
   estree-walker@2.0.2:
     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
@@ -1220,6 +1233,8 @@ snapshots:
       zrender: 6.1.0
 
   entities@7.0.1: {}
+
+  es-toolkit@1.53.2: {}
 
   estree-walker@2.0.2: {}
 

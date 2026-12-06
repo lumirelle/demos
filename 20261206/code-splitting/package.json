@@ -36,6 +36,9 @@
         "@types/node": "^26.6.11",
         "typescript": "npm:typescript-native-bridge@^6.0.3-bridge.22.tsgo.7.0.2"
       },
+      "utils": {
+        "es-toolkit": "^1.53.2"
+      },
       "vue": {
         "vue": "^3.5.47",
         "vue-router": "^5.6.1",

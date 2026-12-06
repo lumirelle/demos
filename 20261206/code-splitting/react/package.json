@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "echarts": "catalog:chart",
+    "es-toolkit": "catalog:utils",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "react-router": "catalog:react"

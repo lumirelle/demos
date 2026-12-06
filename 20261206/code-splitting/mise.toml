@@ -41,6 +41,10 @@ run = { tasks = ['//vue:build:code-splitting', '//react:build:code-splitting'] }
 description = 'Build every variant and regenerate results.md.'
 run = 'nub scripts/compare-chunks.ts'
 
+[tasks."verify:unused"]
+description = 'Verify manual chunking does not load unused es-toolkit code.'
+run = 'nub scripts/check-unused.ts'
+
 [tasks.check]
 description = 'Type-check both apps.'
 # All tasks in parallel.

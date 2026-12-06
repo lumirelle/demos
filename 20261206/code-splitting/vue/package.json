@@ -5,6 +5,7 @@
   "private": true,
   "dependencies": {
     "echarts": "catalog:chart",
+    "es-toolkit": "catalog:utils",
     "vue": "catalog:vue",
     "vue-router": "catalog:vue"
   },

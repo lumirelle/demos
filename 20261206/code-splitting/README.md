@@ -7,12 +7,14 @@ React, for exploring manual chunk splitting with Vite.
 
 ```
 code-splitting/
-├── vue/                      # @code-splitting/vue
-├── react/                    # @code-splitting/react
-├── scripts/compare-chunks.ts # Build both variants and write results.md
-├── results.md                # Generated chunk comparison
-├── tsconfig.json             # Shared compiler options
-├── mise.toml                 # Tools + monorepo tasks
+├── vue/                       # @code-splitting/vue
+├── react/                     # @code-splitting/react
+├── scripts/compare-chunks.ts  # Build both variants and write results.md
+├── scripts/check-unused.ts    # Verify per-page es-toolkit code isolation
+├── results.md                 # Generated chunk comparison
+├── unused.md                  # Generated unused-code check
+├── tsconfig.json              # Shared compiler options
+├── mise.toml                  # Tools + monorepo tasks
 └── package.json
 ```
 
@@ -21,6 +23,17 @@ code-splitting/
 Each app has two lazy routes plus a minimal ECharts build (bar chart + canvas renderer)
 that both views import. Together with the shared `message` module this already produces
 a ~540 kB shared chunk, which is the starting point for the manual splitting experiments.
+
+Home imports `chunk` from `es-toolkit`, About imports `kebabCase`, and both import the
+shared `sum`. This mixes shared and page-specific helpers from the same package, which
+makes it possible to check whether manual chunking pulls one page's helper into a chunk
+loaded by the other page.
+
+## Unused-code check
+
+Run `mise verify:unused` to build every variant with source maps and a manifest, walk each
+page's reachable chunks, and list the es-toolkit modules it actually loads. The result is
+written to `unused.md`; the task exits non-zero if a page loads the other page's helper.
 
 ## Code-splitting config
 
@@ -47,6 +60,7 @@ mise dev
 | `mise build` | Build both apps |
 | `mise build:code-splitting` | Build both apps with the code-splitting configs |
 | `mise compare` | Build every variant and regenerate `results.md` |
+| `mise verify:unused` | Check per-page es-toolkit code isolation and write `unused.md` |
 | `mise check` | Type-check both apps |
 | `mise start` | Preview both production builds |
 | `mise start:code-splitting` | Preview the code-splitting builds |
