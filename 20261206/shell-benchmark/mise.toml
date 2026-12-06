@@ -1,0 +1,8 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+"http:elvsh" = { version = "0.21.0", url = "https://dl.elv.sh/windows-amd64/elvish-v0.21.0.zip" }
+nushell = "latest"
+"pypi:xonsh" = "latest"
+python = "latest"
+uv = "latest"
