@@ -3,6 +3,34 @@
 A TypeScript monorepo that hosts the same small app twice, once in Vue and once in
 React, for exploring manual chunk splitting with Vite.
 
+## Summary
+
+Manual code splitting has one real performance benefit and three costs.
+
+**Benefit**
+
+- **Caching.** Stable dependencies (framework, ECharts) get their own
+  content-hashed chunks. When application code changes, those chunks keep the
+  same hash, so repeat visitors and CDNs can reuse them. It also narrows cache
+  invalidation: changing one module no longer invalidates a large shared chunk.
+
+**Costs**
+
+- **More, smaller chunks.** Every extra chunk is an extra request and reduces
+  cross-chunk compression; total gzip size can grow slightly. The benefit only
+  materializes with repeat visits and frequent deployments.
+- **Unused code if grouping is too broad.** Without `minShareCount` (or equally
+  careful boundaries), a vendor/shared group can pull page-specific modules into
+  a chunk loaded by every page. The `es-toolkit` check in this repo shows both
+  sides: with `minShareCount: 2`, `chunk` and `kebabCase` stay on their own
+  pages; forcing all of `es-toolkit` into one group makes both pages load both
+  helpers.
+- **More configuration to maintain.** Manual groups can also change module
+  execution order, so behavior needs re-checking after group changes.
+
+It does not reduce total bundle size or initial page load; those come from
+removing code and lazy-loading routes, not from grouping chunks.
+
 ## Layout
 
 ```
