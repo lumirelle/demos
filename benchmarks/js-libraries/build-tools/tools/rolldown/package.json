@@ -1,0 +1,9 @@
+{
+  "name": "@build-tools/rolldown",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "rolldown": "catalog:build"
+  }
+}

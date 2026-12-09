@@ -2,7 +2,7 @@
 
 > Generated file: run `mise benchmark` to regenerate it.
 
-Generated on 2026-12-09T07:00:17.652Z with hyperfine (5 warmup runs, 10 measured runs).
+Generated on 2026-12-09T07:13:30.536Z with hyperfine (5 warmup runs, 10 measured runs).
 
 Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. Each group is compared against its own fastest tool; timings across groups use different inputs and are not comparable.
 
@@ -10,14 +10,16 @@ Tools are reported in two groups because they do different jobs: the **Bundler**
 
 | Group | Tool | Mean wall time [ms] | Relative | Factor |
 | --- | --- | ---: | ---: | --- |
-| Bundler | `tsdown` | 207.0 | — | — |
-| Bundler | `webpack (swc-loader)` | 479.5 | +131.7% | 2.3x slower |
-| Bundler | `webpack (esbuild-loader)` | 494.0 | +138.7% | 2.4x slower |
-| Bundler | `webpack (ts-loader + typescript6)` | 596.4 | +188.2% | 2.9x slower |
-| Bundler | `webpack (ts-loader + native bridge)` | 693.2 | +234.9% | 3.3x slower |
-| Bundler | `unbuild` | 1014.7 | +390.3% | 4.9x slower |
-| Check | `tsrs --noEmit --fast -p tsconfig.check.json` | 138.7 | — | — |
-| Check | `tsc --noEmit -p tsconfig.check.json` | 153.6 | +10.8% | 1.1x slower |
+| Bundler | `rolldown` | 145.8 | — | — |
+| Bundler | `tsdown` | 186.4 | +27.9% | 1.3x slower |
+| Bundler | `rollup (swc)` | 307.1 | +110.6% | 2.1x slower |
+| Bundler | `webpack (swc-loader)` | 451.2 | +209.4% | 3.1x slower |
+| Bundler | `webpack (esbuild-loader)` | 466.4 | +219.9% | 3.2x slower |
+| Bundler | `webpack (ts-loader + typescript6)` | 571.9 | +292.2% | 3.9x slower |
+| Bundler | `webpack (ts-loader + native bridge)` | 645.2 | +342.5% | 4.4x slower |
+| Bundler | `unbuild` | 892.0 | +511.8% | 6.1x slower |
+| Check | `tsrs --noEmit --fast -p tsconfig.check.json` | 122.6 | — | — |
+| Check | `tsc --noEmit -p tsconfig.check.json` | 140.8 | +14.9% | 1.1x slower |
 
 ## Bundler
 
@@ -25,12 +27,14 @@ Bundles `src/index.ts` with each bundler's own configuration under `tools/<bundl
 
 | Command | Mean wall time [ms] | Relative | Factor |
 | --- | ---: | ---: | --- |
-| `tsdown` | 207.0 ± 9.0 | — | — |
-| `webpack (swc-loader)` | 479.5 ± 24.2 | +131.7% | 2.3x slower |
-| `webpack (esbuild-loader)` | 494.0 ± 14.6 | +138.7% | 2.4x slower |
-| `webpack (ts-loader + typescript6)` | 596.4 ± 11.1 | +188.2% | 2.9x slower |
-| `webpack (ts-loader + native bridge)` | 693.2 ± 30.0 | +234.9% | 3.3x slower |
-| `unbuild` | 1014.7 ± 36.7 | +390.3% | 4.9x slower |
+| `rolldown` | 145.8 ± 3.3 | — | — |
+| `tsdown` | 186.4 ± 2.8 | +27.9% | 1.3x slower |
+| `rollup (swc)` | 307.1 ± 8.3 | +110.6% | 2.1x slower |
+| `webpack (swc-loader)` | 451.2 ± 10.2 | +209.4% | 3.1x slower |
+| `webpack (esbuild-loader)` | 466.4 ± 13.5 | +219.9% | 3.2x slower |
+| `webpack (ts-loader + typescript6)` | 571.9 ± 5.3 | +292.2% | 3.9x slower |
+| `webpack (ts-loader + native bridge)` | 645.2 ± 23.9 | +342.5% | 4.4x slower |
+| `unbuild` | 892.0 ± 10.6 | +511.8% | 6.1x slower |
 
 ## Check
 
@@ -38,5 +42,5 @@ Type-checks the type-heavy `src/types/` fixture (`tsconfig.check.json`) without 
 
 | Command | Mean wall time [ms] | Relative | Factor |
 | --- | ---: | ---: | --- |
-| `tsrs --noEmit --fast -p tsconfig.check.json` | 138.7 ± 3.7 | — | — |
-| `tsc --noEmit -p tsconfig.check.json` | 153.6 ± 3.1 | +10.8% | 1.1x slower |
+| `tsrs --noEmit --fast -p tsconfig.check.json` | 122.6 ± 4.3 | — | — |
+| `tsc --noEmit -p tsconfig.check.json` | 140.8 ± 7.3 | +14.9% | 1.1x slower |

@@ -17,7 +17,9 @@ build-tools/
 │   ├── webpack.config.js     #   webpack: four transpilers behind `--env loader=`
 │   ├── tsconfig.tsload.json  #   webpack: narrowed to the single bundle entry
 │   ├── tsdown.config.ts      #   tsdown
-│   └── build.config.ts       #   unbuild
+│   ├── build.config.ts       #   unbuild
+│   ├── rollup.config.js      #   rollup: `@rollup/plugin-swc` strips the types
+│   └── rolldown.config.ts    #   rolldown: strips types itself, no plugin
 ├── tsconfig.json             # General compiler options
 ├── tsconfig.check.json       # Compiler options for the checker fixture
 ├── mise.toml                 # Tools + benchmark task
@@ -36,7 +38,8 @@ The tools are reported in two groups because they do different jobs:
 
 > [!Note]
 > Bundler output is not byte-identical between tools: `esbuild-loader` drops
-> comments, while the other three keep them. No tool minifies.
+> comments, `rolldown` prepends a `// src/index.ts` banner, and `tsdown` /
+> `unbuild` write `.mjs` while the rest write `.js`. No tool minifies.
 
 ## Getting Started
 

@@ -1,0 +1,11 @@
+{
+  "name": "@build-tools/rollup",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@rollup/plugin-swc": "catalog:build",
+    "@swc/core": "catalog:build",
+    "rollup": "catalog:build"
+  }
+}

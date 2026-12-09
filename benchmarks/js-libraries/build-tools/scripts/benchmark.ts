@@ -59,6 +59,8 @@ const groups: Group[] = [
         workspace: 'webpack',
         args: ['--env', 'loader=esbuild-loader', '--config', 'tools/webpack/webpack.config.js'],
       },
+      { label: 'rollup (swc)', name: 'rollup', workspace: 'rollup', args: ['--config', 'tools/rollup/rollup.config.js'] },
+      { label: 'rolldown', name: 'rolldown', workspace: 'rolldown', args: ['--config', 'tools/rolldown/rolldown.config.ts'] },
       { label: 'tsdown', name: 'tsdown', workspace: 'tsdown', args: ['--config', 'tools/tsdown/tsdown.config.ts'] },
       { label: 'unbuild', name: 'unbuild', workspace: 'unbuild', args: ['--config', 'tools/unbuild/build.config.ts'] },
     ],

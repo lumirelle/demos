@@ -17,9 +17,12 @@
     ],
     "catalogs": {
       "build": {
+        "@rollup/plugin-swc": "^0.4.1",
         "@swc/core": "^1.16.30",
         "esbuild": "^0.28.2",
         "esbuild-loader": "^4.5.0",
+        "rolldown": "^1.4.0",
+        "rollup": "^4.70.0",
         "swc-loader": "^0.2.7",
         "ts-loader": "^9.6.2",
         "tsdown": "^0.23.7",
