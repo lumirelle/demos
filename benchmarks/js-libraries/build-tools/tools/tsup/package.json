@@ -1,0 +1,9 @@
+{
+  "name": "@build-tools/tsup",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "tsup": "catalog:build"
+  }
+}

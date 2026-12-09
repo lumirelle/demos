@@ -1,0 +1,9 @@
+{
+  "name": "@build-tools/esbuild",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "catalog:build"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@build-tools/rspack",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@rspack/cli": "catalog:build",
+    "@rspack/core": "catalog:build"
+  }
+}

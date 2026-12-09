@@ -1,0 +1,9 @@
+{
+  "name": "@build-tools/parcel",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "parcel": "catalog:build"
+  }
+}

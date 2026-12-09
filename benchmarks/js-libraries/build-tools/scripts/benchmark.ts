@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,9 +29,10 @@ interface Group {
 const groups: Group[] = [
   {
     name: 'Bundler',
-    summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `tools/<bundler>/`, '
-      + 'with no minification, no tree shaking and no declaration files. The four `webpack` rows share one '
-      + 'config and differ only in the TypeScript transpiler.',
+    summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `tools/<bundler>/` '
+      + '(or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking '
+      + 'and no declaration files. The four `webpack` rows share one config and differ only in the TypeScript '
+      + 'transpiler.',
     tools: [
       // Four webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
       // because `typescript@7` no longer exports one; see tools/webpack/webpack.config.js.
@@ -58,6 +59,55 @@ const groups: Group[] = [
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=esbuild-loader', '--config', 'tools/webpack/webpack.config.js'],
+      },
+      {
+        label: 'esbuild',
+        name: 'esbuild',
+        workspace: 'esbuild',
+        args: ['src/index.ts', '--bundle', '--format=esm', '--platform=node', '--outfile=dist/esbuild/index.js'],
+      },
+      {
+        label: 'parcel',
+        name: 'parcel',
+        workspace: 'parcel',
+        args: [
+          'build',
+          'src/index.ts',
+          // The `node` target in package.json marks builtins external and pins the
+          // output to one ESM file. `--no-cache` keeps runs comparable with the
+          // uncached tools, and `--cache-dir` keeps Parcel's LMDB files inside the
+          // workspace instead of at the repository root.
+          '--target',
+          'node',
+          '--no-cache',
+          '--no-source-maps',
+          '--cache-dir',
+          'tools/parcel/.parcel-cache',
+        ],
+      },
+      {
+        label: 'vite',
+        name: 'vite',
+        workspace: 'vite',
+        args: ['build', '--config', 'tools/vite/vite.config.ts'],
+      },
+      {
+        label: 'tsup',
+        name: 'tsup',
+        workspace: 'tsup',
+        args: ['--config', 'tools/tsup/tsup.config.ts'],
+      },
+      {
+        label: 'rspack',
+        name: 'rspack',
+        workspace: 'rspack',
+        args: ['build', '--config', 'tools/rspack/rspack.config.js'],
+      },
+      {
+        // `bun build` is Bun's own bundler; the binary comes from mise, not a workspace.
+        label: 'bun',
+        name: 'bun',
+        args: ['build', 'src/index.ts', '--outdir', 'dist/bun', '--format=esm', '--target=node'],
       },
       { label: 'rollup (swc)', name: 'rollup', workspace: 'rollup', args: ['--config', 'tools/rollup/rollup.config.js'] },
       { label: 'rolldown', name: 'rolldown', workspace: 'rolldown', args: ['--config', 'tools/rolldown/rolldown.config.ts'] },
@@ -172,22 +222,47 @@ function runBenchmark(): Measurement[] {
 
 /** The executable hyperfine should run, including the workspace-local shim. */
 function executable(tool: Tool): string {
-  const shim = withWindowsExt(tool.name)
-  // Forward slashes: hyperfine on Windows resolves the program itself and chokes on `\`.
-  const bin = tool.workspace ? `tools/${tool.workspace}/node_modules/.bin/${shim}` : shim
-  return [bin, ...tool.args].join(' ')
+  return [resolveShim(tool), ...tool.args].join(' ')
 }
 
 /**
- * hyperfine spawns the program directly, so the Windows shim suffix has to be explicit.
- * Names that already carry an extension (e.g. `bun.exe`) are left alone.
+ * Finds the program hyperfine should spawn. Workspace tools resolve from that
+ * workspace's own `node_modules/.bin`; mise-provided tools (e.g. `bun`) resolve
+ * from `PATH`. The concrete file is probed rather than assumed because Windows
+ * shims carry a suffix (`rollup.cmd`) while native binaries do not (`bun.exe`).
  */
-function withWindowsExt(name: string): string {
-  if (process.platform !== 'win32' || name.includes('.')) {
-    return name
+function resolveShim(tool: Tool): string {
+  if (tool.workspace) {
+    const dir = `tools/${tool.workspace}/node_modules/.bin`
+    const shim = probe(path.join(projectRoot, dir), tool.name)
+    if (shim === undefined) throw new Error(`could not find ${tool.name} in ${dir}`)
+    // Forward slashes: hyperfine on Windows resolves the program itself and chokes on `\`.
+    return `${dir}/${shim}`
   }
 
-  return `${name}.cmd`
+  const localBin = path.join(projectRoot, 'node_modules', '.bin')
+  const local = probe(localBin, tool.name)
+  if (local !== undefined) return local
+
+  for (const entry of (process.env.PATH ?? '').split(path.delimiter)) {
+    if (entry === '') continue
+    const shim = probe(entry, tool.name)
+    if (shim !== undefined) return toPosix(path.join(entry, shim))
+  }
+
+  throw new Error(`could not find ${tool.name} in node_modules/.bin or on PATH`)
+}
+
+/** The file name that actually exists in `dir` for `name`, suffix-aware. */
+function probe(dir: string, name: string): string | undefined {
+  const suffixes = process.platform === 'win32' ? ['.cmd', '.exe', ''] : ['']
+  return suffixes
+    .map((suffix) => `${name}${suffix}`)
+    .find((candidate) => existsSync(path.join(dir, candidate)))
+}
+
+function toPosix(value: string): string {
+  return value.split(path.sep).join('/')
 }
 
 function formatMs(value: number): string {

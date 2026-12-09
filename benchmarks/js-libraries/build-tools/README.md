@@ -19,7 +19,10 @@ build-tools/
 │   ├── tsdown.config.ts      #   tsdown
 │   ├── build.config.ts       #   unbuild
 │   ├── rollup.config.js      #   rollup: `@rollup/plugin-swc` strips the types
-│   └── rolldown.config.ts    #   rolldown: strips types itself, no plugin
+│   ├── rolldown.config.ts    #   rolldown: strips types itself, no plugin
+│   ├── vite.config.ts        #   vite: library mode
+│   ├── tsup.config.ts        #   tsup
+│   └── rspack.config.js      #   rspack: webpack-shaped config, built-in swc
 ├── tsconfig.json             # General compiler options
 ├── tsconfig.check.json       # Compiler options for the checker fixture
 ├── mise.toml                 # Tools + benchmark task
@@ -29,6 +32,13 @@ build-tools/
 Every tool lives in its own workspace under `tools/` with its own toolchain.
 They all read the same fixture from `src/` and write to `dist/<tool>/`.
 
+Three tools take their settings from the command line instead of a config file:
+
+1. `esbuild` (`esbuild ... --bundle`)
+2. `parcel` (its `node` target is declared in the root `package.json`, because Parcel
+   reads targets from the package that owns the entry)
+3. `bun` (`bun build ...`, using the Bun binary that mise provides rather than a workspace)
+
 ## Two Groups
 
 The tools are reported in two groups because they do different jobs:
@@ -37,9 +47,25 @@ The tools are reported in two groups because they do different jobs:
 - **Check**: type-check `src/types/index.ts` with `--noEmit`.
 
 > [!Note]
-> Bundler output is not byte-identical between tools: `esbuild-loader` drops
-> comments, `rolldown` prepends a `// src/index.ts` banner, and `tsdown` /
+> Bundler output is not byte-identical between tools: `esbuild` and
+> `esbuild-loader` drop comments, `rolldown`, `vite` and `bun` prepend a
+> `// src/index.ts` banner, `parcel` adds its own module runtime, and `tsdown` /
 > `unbuild` write `.mjs` while the rest write `.js`. No tool minifies.
+>
+> `parcel` runs with `--no-cache` so its persistent cache does not make later runs
+> cheaper than the uncached tools. 
+>
+> `bun` is launched straight from the mise-installed binary, while the npm tools start
+> through their `node_modules/.bin` shim, which may costs an extra process launch; 
+> read the top of the table with that in mind.
+
+> [!Note]
+> Two `nub install` workarounds live in this demo:
+> - `lmdb` (Parcel's cache engine) is listed as `false` in `allowScripts`. nub 0.9.6
+>   runs its install script from a store path that does not exist, and the prebuilt
+>   binding it would set up is already installed anyway.
+> - the `unbuild` workspace depends on `@typescript/typescript6` directly:
+>   `rollup-plugin-dts` needs a compiler API and `typescript@7` no longer ships one.
 
 ## Getting Started
 

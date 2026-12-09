@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "devDependencies": {
+    "@typescript/typescript6": "^6.0.2",
     "unbuild": "catalog:build"
   }
 }
