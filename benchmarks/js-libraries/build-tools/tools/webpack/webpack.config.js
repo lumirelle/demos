@@ -1,13 +1,11 @@
 /**
- * One webpack config, four TypeScript transpilers, selected with `--env loader=<name>`.
+ * One webpack config, three TypeScript transpilers, selected with `--env loader=<name>`.
  *
  * `ts-loader` cannot use the repo's `typescript@7` (the Go-native compiler): that
  * package only exports `{ version }` from its root, and every real API moved to
- * `typescript/unstable/*`. Inside `ts-loader` the options below therefore point
- * `compiler` at a package that still exposes the classic TS 6 API:
- *
- *   - `typescript6`     -> `@typescript/typescript6`, the TS 6.0 JS compiler.
- *   - `typescript-native` -> `typescript-native-bridge`, the TS 6 API running on tsgo 7.
+ * `typescript/unstable/*`. The `typescript6` row therefore points `compiler` at
+ * `@typescript/typescript6@6.0.2`, the TS 6.0 JS compiler, which still exposes the
+ * classic API.
  */
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,18 +18,7 @@ const loaders = {
     loader: 'ts-loader',
     options: {
       transpileOnly: true,
-      compiler: 'typescript6',
-      // `module: esnext` is what both ts-loader rows use, so the only difference
-      // between them is the compiler itself.
-      compilerOptions: { module: 'esnext' },
-      configFile: 'tools/webpack/tsconfig.tsload.json',
-    },
-  },
-  'ts-loader-native': {
-    loader: 'ts-loader',
-    options: {
-      transpileOnly: true,
-      compiler: 'typescript-native',
+      compiler: '@typescript/typescript6',
       compilerOptions: { module: 'esnext' },
       configFile: 'tools/webpack/tsconfig.tsload.json',
     },

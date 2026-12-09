@@ -2,7 +2,7 @@
 
 > Generated file: run `mise benchmark` to regenerate it.
 
-Generated on 2026-12-09T09:28:06.022Z with hyperfine (5 warmup runs, 10 measured runs).
+Generated on 2026-12-09T10:03:04.161Z with hyperfine (5 warmup runs, 10 measured runs).
 
 Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. Each group is compared against its own fastest tool; timings across groups use different inputs and are not comparable.
 
@@ -10,49 +10,47 @@ Tools are reported in two groups because they do different jobs: the **Bundler**
 
 | Group | Tool | Mean wall time [ms] | Relative | Factor |
 | --- | --- | ---: | ---: | --- |
-| Bundler | `bun` | 15.7 | — | — |
-| Bundler | `esbuild` | 119.9 | +665.8% | 7.7x slower |
-| Bundler | `rspack (swc)` | 136.0 | +768.4% | 8.7x slower |
-| Bundler | `rolldown (oxc)` | 153.5 | +880.3% | 9.8x slower |
-| Bundler | `tsdown [rolldown] (oxc)` | 190.9 | +1118.9% | 12.2x slower |
-| Bundler | `vite [rolldown] (oxc)` | 219.5 | +1301.8% | 14.0x slower |
-| Bundler | `tsup [esbuild]` | 280.4 | +1690.5% | 17.9x slower |
-| Bundler | `rollup (swc)` | 316.4 | +1920.6% | 20.2x slower |
-| Bundler | `rollup (esbuild)` | 317.9 | +1929.9% | 20.3x slower |
-| Bundler | `farm (swc)` | 342.4 | +2086.6% | 21.9x slower |
-| Bundler | `rollup (typescript6)` | 463.3 | +2858.6% | 29.6x slower |
-| Bundler | `webpack (swc)` | 468.7 | +2893.2% | 29.9x slower |
-| Bundler | `webpack (esbuild)` | 480.3 | +2966.8% | 30.7x slower |
-| Bundler | `webpack (typescript6)` | 600.6 | +3734.8% | 38.3x slower |
-| Bundler | `parcel (swc)` | 627.1 | +3904.1% | 40.0x slower |
-| Bundler | `webpack (typescript-native)` | 655.0 | +4082.3% | 41.8x slower |
-| Bundler | `unbuild [rollup] (esbuild)` | 955.9 | +6003.9% | 61.0x slower |
-| Check | `tsrs (typescript7)` | 135.7 | — | — |
-| Check | `tsc (typescript7)` | 167.9 | +23.8% | 1.2x slower |
+| Bundler | `bun` | 16.4 | — | — |
+| Bundler | `esbuild` | 98.0 | +496.7% | 6.0x slower |
+| Bundler | `rspack (swc)` | 142.1 | +765.1% | 8.7x slower |
+| Bundler | `rolldown (oxc)` | 145.4 | +785.3% | 8.9x slower |
+| Bundler | `tsdown [rolldown] (oxc)` | 187.7 | +1042.8% | 11.4x slower |
+| Bundler | `vite [rolldown] (oxc)` | 220.6 | +1243.2% | 13.4x slower |
+| Bundler | `tsup [esbuild]` | 307.7 | +1773.6% | 18.7x slower |
+| Bundler | `rollup (esbuild)` | 308.5 | +1778.7% | 18.8x slower |
+| Bundler | `rollup (swc)` | 314.2 | +1813.3% | 19.1x slower |
+| Bundler | `farm (swc)` | 376.5 | +2192.6% | 22.9x slower |
+| Bundler | `rollup (typescript6)` | 456.9 | +2682.5% | 27.8x slower |
+| Bundler | `webpack (swc)` | 462.9 | +2719.0% | 28.2x slower |
+| Bundler | `webpack (esbuild)` | 474.1 | +2787.4% | 28.9x slower |
+| Bundler | `webpack (typescript6)` | 611.6 | +3624.4% | 37.2x slower |
+| Bundler | `parcel (swc)` | 641.1 | +3804.3% | 39.0x slower |
+| Bundler | `unbuild [rollup] (esbuild)` | 916.0 | +5478.0% | 55.8x slower |
+| Check | `tsrs (typescript7)` | 125.1 | — | — |
+| Check | `tsc (typescript7)` | 142.7 | +14.0% | 1.1x slower |
 
 ## Bundler
 
-Bundles `src/index.ts` with each bundler's own configuration under `tools/<bundler>/` (or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The four `webpack` rows share one config and differ only in the TypeScript transpiler (`typescript6` and `typescript-native` are the two rows that borrow the classic compiler API); the three `rollup` rows differ the same way, with `typescript6` standing for `ts.transpileModule` from `@typescript/typescript6`.
+Bundles `src/index.ts` with each bundler's own configuration under `tools/<bundler>/` (or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The three `webpack` rows share one config and differ only in the TypeScript transpiler (`typescript6` is the one that borrows the classic compiler API); the three `rollup` rows differ the same way, with `typescript6` standing for `ts.transpileModule` from `@typescript/typescript6`.
 
 | Command | Mean wall time [ms] | Relative | Factor |
 | --- | ---: | ---: | --- |
-| `bun` | 15.7 ± 0.5 | — | — |
-| `esbuild` | 119.9 ± 22.3 | +665.8% | 7.7x slower |
-| `rspack (swc)` | 136.0 ± 5.9 | +768.4% | 8.7x slower |
-| `rolldown (oxc)` | 153.5 ± 5.4 | +880.3% | 9.8x slower |
-| `tsdown [rolldown] (oxc)` | 190.9 ± 5.9 | +1118.9% | 12.2x slower |
-| `vite [rolldown] (oxc)` | 219.5 ± 5.3 | +1301.8% | 14.0x slower |
-| `tsup [esbuild]` | 280.4 ± 10.8 | +1690.5% | 17.9x slower |
-| `rollup (swc)` | 316.4 ± 6.6 | +1920.6% | 20.2x slower |
-| `rollup (esbuild)` | 317.9 ± 6.0 | +1929.9% | 20.3x slower |
-| `farm (swc)` | 342.4 ± 4.3 | +2086.6% | 21.9x slower |
-| `rollup (typescript6)` | 463.3 ± 4.1 | +2858.6% | 29.6x slower |
-| `webpack (swc)` | 468.7 ± 37.3 | +2893.2% | 29.9x slower |
-| `webpack (esbuild)` | 480.3 ± 41.8 | +2966.8% | 30.7x slower |
-| `webpack (typescript6)` | 600.6 ± 20.7 | +3734.8% | 38.3x slower |
-| `parcel (swc)` | 627.1 ± 8.9 | +3904.1% | 40.0x slower |
-| `webpack (typescript-native)` | 655.0 ± 9.0 | +4082.3% | 41.8x slower |
-| `unbuild [rollup] (esbuild)` | 955.9 ± 43.2 | +6003.9% | 61.0x slower |
+| `bun` | 16.4 ± 1.3 | — | — |
+| `esbuild` | 98.0 ± 2.5 | +496.7% | 6.0x slower |
+| `rspack (swc)` | 142.1 ± 10.5 | +765.1% | 8.7x slower |
+| `rolldown (oxc)` | 145.4 ± 3.8 | +785.3% | 8.9x slower |
+| `tsdown [rolldown] (oxc)` | 187.7 ± 2.8 | +1042.8% | 11.4x slower |
+| `vite [rolldown] (oxc)` | 220.6 ± 10.8 | +1243.2% | 13.4x slower |
+| `tsup [esbuild]` | 307.7 ± 29.8 | +1773.6% | 18.7x slower |
+| `rollup (esbuild)` | 308.5 ± 8.4 | +1778.7% | 18.8x slower |
+| `rollup (swc)` | 314.2 ± 6.3 | +1813.3% | 19.1x slower |
+| `farm (swc)` | 376.5 ± 33.5 | +2192.6% | 22.9x slower |
+| `rollup (typescript6)` | 456.9 ± 10.0 | +2682.5% | 27.8x slower |
+| `webpack (swc)` | 462.9 ± 5.3 | +2719.0% | 28.2x slower |
+| `webpack (esbuild)` | 474.1 ± 6.5 | +2787.4% | 28.9x slower |
+| `webpack (typescript6)` | 611.6 ± 13.2 | +3624.4% | 37.2x slower |
+| `parcel (swc)` | 641.1 ± 57.0 | +3804.3% | 39.0x slower |
+| `unbuild [rollup] (esbuild)` | 916.0 ± 12.1 | +5478.0% | 55.8x slower |
 
 ## Check
 
@@ -60,5 +58,5 @@ Type-checks the type-heavy `src/types/` fixture (`tsconfig.check.json`) without 
 
 | Command | Mean wall time [ms] | Relative | Factor |
 | --- | ---: | ---: | --- |
-| `tsrs (typescript7)` | 135.7 ± 7.5 | — | — |
-| `tsc (typescript7)` | 167.9 ± 15.0 | +23.8% | 1.2x slower |
+| `tsrs (typescript7)` | 125.1 ± 4.3 | — | — |
+| `tsc (typescript7)` | 142.7 ± 6.9 | +14.0% | 1.1x slower |

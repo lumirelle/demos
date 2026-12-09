@@ -5,13 +5,12 @@
   "private": true,
   "devDependencies": {
     "@swc/core": "catalog:build",
+    "@typescript/typescript6": "^6.0.2",
     "esbuild": "catalog:build",
     "esbuild-loader": "catalog:build",
     "swc-loader": "catalog:build",
     "ts-loader": "catalog:build",
     "webpack": "catalog:build",
-    "webpack-cli": "catalog:build",
-    "typescript6": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-native": "npm:typescript-native-bridge@^6.0.3-bridge.23.tsgo.7.0.2"
+    "webpack-cli": "catalog:build"
   }
 }

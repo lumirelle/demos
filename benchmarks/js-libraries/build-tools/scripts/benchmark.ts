@@ -35,33 +35,27 @@ interface Group {
  * tsdown is a wrapper around rolldown's oxc. Two rows can share a tool and differ only
  * in the parenthesis: `webpack (swc)` and `webpack (esbuild)`.
  *
- * TypeScript never appears bare: the slot reads `typescript6`, `typescript-native` or
- * `typescript7`, because this repo carries both the classic compiler and the Go-native
- * v7 build and the rows use different ones.
+ * TypeScript never appears bare: the slot reads `typescript6` or `typescript7`, because
+ * this repo carries both the classic JS compiler and the Go-native v7 build and the
+ * rows use different ones.
  */
 const groups: Group[] = [
   {
     name: 'Bundler',
     summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `tools/<bundler>/` '
       + '(or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking '
-      + 'and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The four `webpack` rows '
-      + 'share one config and differ only in the TypeScript transpiler (`typescript6` and `typescript-native` are '
-      + 'the two rows that borrow the classic compiler API); the three `rollup` rows differ the same way, with '
-      + '`typescript6` standing for `ts.transpileModule` from `@typescript/typescript6`.',
+      + 'and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The three `webpack` rows '
+      + 'share one config and differ only in the TypeScript transpiler (`typescript6` is the one that borrows the '
+      + 'classic compiler API); the three `rollup` rows differ the same way, with `typescript6` standing for '
+      + '`ts.transpileModule` from `@typescript/typescript6`.',
     tools: [
-      // Four webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
+      // Three webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
       // because `typescript@7.0.2` no longer exports one; see tools/webpack/webpack.config.js.
       {
         label: 'webpack (typescript6)',
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=ts-loader', '--config', 'tools/webpack/webpack.config.js'],
-      },
-      {
-        label: 'webpack (typescript-native)',
-        name: 'webpack',
-        workspace: 'webpack',
-        args: ['--env', 'loader=ts-loader-native', '--config', 'tools/webpack/webpack.config.js'],
       },
       {
         label: 'webpack (swc)',

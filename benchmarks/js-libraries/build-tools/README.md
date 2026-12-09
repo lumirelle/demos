@@ -15,7 +15,7 @@ build-tools/
 ├── scripts/diagram.mjs             # Draws diagram.svg
 ├── tools/<tool>/                   # One workspace per tool: its own dependencies + config
 │   ├── package.json                #   dependencies, so toolchains cannot conflict
-│   ├── webpack.config.js           #   webpack: four transpilers behind `--env loader=`
+│   ├── webpack.config.js           #   webpack: three transpilers behind `--env loader=`
 │   ├── tsconfig.tsload.json        #   webpack: narrowed to the single bundle entry
 │   ├── tsdown.config.ts            #   tsdown
 │   ├── build.config.ts             #   unbuild
@@ -83,15 +83,6 @@ The tools are reported in two groups because they do different jobs:
 > `farm`'s Rust compiler does the bundling, but its CLI is a Node process: loading
 > `@farmfe/core` alone costs roughly 150 ms on this fixture, so most of its row is
 > startup rather than compilation.
-
-> [!Note]
-> Two `nub install` workarounds live in this demo:
-> - `lmdb` (Parcel's cache engine) is listed as `false` in `allowScripts`. nub 0.9.6
->   runs its install script from a store path that does not exist, and the prebuilt
->   binding it would set up is already installed anyway.
-> - the `rollup` and `unbuild` workspaces depend on `@typescript/typescript6@6.0.2`
->   directly: `ts.transpileModule` and `rollup-plugin-dts` both need a compiler API,
->   and the repo-wide `typescript@7.0.2` (the Go-native build) exports only `{ version }`.
 
 ## Getting Started
 

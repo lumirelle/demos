@@ -15,7 +15,6 @@ export default defineConfig({
     sourcemap: false,
     emptyOutDir: true,
     rollupOptions: {
-      // Node builtins stay as imports, like every other tool in this group.
       external: [/^node:/],
     },
   },
