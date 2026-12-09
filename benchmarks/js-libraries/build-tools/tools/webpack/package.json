@@ -1,0 +1,17 @@
+{
+  "name": "@build-tools/webpack",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@swc/core": "catalog:build",
+    "esbuild": "catalog:build",
+    "esbuild-loader": "catalog:build",
+    "swc-loader": "catalog:build",
+    "ts-loader": "catalog:build",
+    "webpack": "catalog:build",
+    "webpack-cli": "catalog:build",
+    "typescript6": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-native": "npm:typescript-native-bridge@^6.0.3-bridge.23.tsgo.7.0.2"
+  }
+}

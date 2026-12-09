@@ -1,0 +1,8 @@
+{
+  // `ts-loader` config for the webpack rows. `include` is deliberately narrowed to
+  // the single bundle entry: the root tsconfig also matches `src/types/`, and the
+  // `typescript-native` bridge emits for every file in the project, which makes
+  // `transpileModule` see two outputs for one input and fail.
+  "extends": "../../tsconfig.json",
+  "include": ["../../src/index.ts"]
+}
