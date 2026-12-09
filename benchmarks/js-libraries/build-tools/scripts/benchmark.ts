@@ -3,6 +3,10 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync 
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { fixtureCopies, generateFixture } from './generate-fixture.ts'
+
+/** Regenerated before every run so the fixture can never drift from `src/index.ts`. */
+const fixture = generateFixture()
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 const resultsFile = path.join(projectRoot, 'results.md')
@@ -46,9 +50,11 @@ interface Group {
 const groups: Group[] = [
   {
     name: 'Bundler',
-    summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `bundlers/<bundler>/` '
+    summary: `Bundles \`${fixture.entry}\` (${fixtureCopies} generated copies of \`src/index.ts\`) with each bundler's own configuration under \`bundlers/<bundler>/\` `
       + '(or with command-line flags for `esbuild`, `parcel` and `bun`). Only the output shape is pinned: one entry, '
-      + 'one ESM file, Node target, no declaration files. Minification, tree shaking, source maps and caches stay at '
+      + 'one ESM file, Node target, no declaration files. The duplicate copies keep every export alive so no bundler can '
+      + 'win by tree-shaking harder, and they push the fixture to ~1.5 MiB, which keeps CLI startup from dominating the '
+      + 'wall time. Minification, tree shaking, source maps and caches stay at '
       + 'each tool\'s defaults, so these rows measure out-of-the-box behaviour rather than a levelled playing field. '
       + 'Labels read `tool [underlying bundler] (transpiler)`. The three `webpack` rows '
       + 'share one config and differ only in the TypeScript transpiler (`typescript6` is the one that borrows the '
@@ -61,8 +67,10 @@ const groups: Group[] = [
       'read the top of the table with that in mind.',
       '',
       '`farm`\'s Rust compiler does the bundling, but its CLI is a Node process: loading',
-      '`@farmfe/core` alone costs roughly 150 ms on this fixture, so most of its row is',
-      'startup rather than compilation.',
+      '`@farmfe/core` alone costs roughly 150 ms, and CLI startup is still about half',
+      'of its row. Farm is also pinned to one output resource with',
+      '`partialBundling.enforceResources`; its default partial bundling would split',
+      'this fixture into several chunks.',
     ],
     tools: [
       // Three webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
@@ -92,7 +100,7 @@ const groups: Group[] = [
         label: 'esbuild',
         name: 'esbuild',
         workspace: 'esbuild',
-        args: ['src/index.ts', '--bundle', '--format=esm', '--platform=node', '--outfile=dist/esbuild/index.js'],
+        args: [fixture.entry, '--bundle', '--format=esm', '--platform=node', '--outfile=dist/esbuild/index.js'],
         output: 'dist/esbuild/index.js',
       },
       {
@@ -101,7 +109,7 @@ const groups: Group[] = [
         workspace: 'parcel',
         args: [
           'build',
-          'src/index.ts',
+          fixture.entry,
           // The `node` target in package.json marks builtins external and pins the
           // output to one ESM file. `--cache-dir` only relocates Parcel's LMDB files
           // into the workspace; caching itself stays on, at Parcel's default.
@@ -144,7 +152,7 @@ const groups: Group[] = [
         // `bun build` is Bun's own bundler; the binary comes from mise, not a workspace.
         label: 'bun',
         name: 'bun',
-        args: ['build', 'src/index.ts', '--outdir', 'dist/bun', '--format=esm', '--target=node'],
+        args: ['build', fixture.entry, '--outdir', 'dist/bun', '--format=esm', '--target=node'],
         output: 'dist/bun/index.js',
       },
       {
@@ -414,6 +422,8 @@ const markdown: string[] = [
   `Generated on ${new Date().toISOString()} with hyperfine (${warmup} warmup runs, ${runs} measured runs).`,
   '',
   hostLine(),
+  '',
+  `Bundler fixture: ${fixture.copies} generated copies of \`src/index.ts\` (${(fixture.sourceBytes / 1024 ** 2).toFixed(1)} MiB), regenerated before this run.`,
   '',
   'Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, '
     + 'while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. '

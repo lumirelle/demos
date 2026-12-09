@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: ['src/fixture/index.ts'],
   outDir: 'dist/tsup',
   // Output shape only: ESM, no declaration files. Minification, source maps,
   // tree shaking and cache stay at tsup's defaults.

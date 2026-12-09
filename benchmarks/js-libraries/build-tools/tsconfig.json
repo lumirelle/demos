@@ -15,5 +15,7 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src/**/*", "scripts/**/*"]
+  "include": ["src/**/*", "scripts/**/*"],
+  // Generated copies of src/index.ts; bundlers read them, type checkers do not.
+  "exclude": ["src/fixture"]
 }

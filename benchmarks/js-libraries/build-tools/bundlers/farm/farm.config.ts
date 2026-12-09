@@ -2,7 +2,7 @@ import { defineConfig } from '@farmfe/core'
 
 export default defineConfig({
   compilation: {
-    input: { index: './src/index.ts' },
+    input: { index: './src/fixture/index.ts' },
     output: {
       path: 'dist/farm',
       entryFilename: '[entryName].js',
@@ -11,8 +11,11 @@ export default defineConfig({
       // as real imports, like every other tool in this group.
       targetEnv: 'node',
     },
-    // `farm build` runs in production mode, where minify, tree shaking,
-    // sourcemaps and persistent cache are all on by default. They stay on.
+    // The benchmark pins one ESM file. Farm's partial bundling would otherwise
+    // split the fixture into several ~160 kB chunks, so force a single resource.
+    partialBundling: {
+      enforceResources: [{ name: 'index', test: ['.+'] }],
+    },
     // Keep hyperfine's output limited to the tool rows.
     progress: false,
   },

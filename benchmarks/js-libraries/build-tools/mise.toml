@@ -9,8 +9,12 @@ bun = "latest"
 [env]
 '_'.path = ['{{config_root}}/node_modules/.bin']
 
+[tasks.fixture]
+description = 'Regenerate the multi-module bundler fixture from src/index.ts.'
+run = 'nub scripts/generate-fixture.ts'
+
 [tasks.benchmark]
-description = 'Benchmark the build and check tools, then regenerate results.md.'
+description = 'Regenerate the fixture, benchmark the build and check tools, then rewrite results.md.'
 run = 'nub scripts/benchmark.ts'
 
 [tasks.diagram]

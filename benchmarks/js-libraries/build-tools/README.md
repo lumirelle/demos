@@ -1,7 +1,7 @@
 # JavaScript Build Tools Benchmark
 
 Compare the default behavior of JavaScript (TypeScript) build tools (bundlers and checkers) with
-[hyperfine](https://github.com/sharkdp/hyperfine).
+[hyperfine](https://github.com/sharkdp/hyperfine) on a generated multi-module fixture.
 
 View results in [here](results.md).
 
@@ -9,7 +9,8 @@ View results in [here](results.md).
 
 ```
 build-tools/
-├── src/index.ts                    # Bundlers fixture: toy SQLite implementation
+├── src/index.ts                    # Template: toy SQLite implementation
+├── src/fixture/                    # Generated: 20 copies + tree-shake-proof entry
 ├── src/types/index.ts              # Checkers fixture: generated node type declarations
 ├── bundlers/{bundler}/             # Config & dependencies of each bundler
 │   ├── *.config.{js,ts}            #   Bundler config
@@ -17,6 +18,7 @@ build-tools/
 │   └── …                           #   
 ├── dist/{tool}/                    # Output folder of each bundler
 │   └── index.{js,mjs}              #   Output file
+├── scripts/generate-fixture.ts     # Duplicates src/index.ts into src/fixture/
 ├── scripts/benchmark.ts            # Script to runs benchmark
 ├── scripts/diagram.mjs             # Script to draws diagram.svg
 ├── tsconfig.check.json             # TS config for checkers
@@ -30,8 +32,21 @@ build-tools/
 
 The tools are reported in two groups because they do different jobs:
 
-- **Bundler**: bundle `src/index.ts` into one ESM file for Node, without declaration files.
+- **Bundler**: bundle the generated `src/fixture/index.ts` into one ESM file for Node, without declaration files.
 - **Check**: type-check `src/types/index.ts` with `--noEmit`.
+
+## Bundler Fixture
+
+The bundler workload is generated from `src/index.ts` by
+[`scripts/generate-fixture.ts`](scripts/generate-fixture.ts):
+
+- `src/fixture/copies/copy-00.ts` … `copy-19.ts` duplicate the toy SQLite implementation;
+- `src/fixture/index.ts` imports every copy as a namespace and reads its keys, so
+  tree shaking cannot eliminate the duplicated code;
+
+`mise benchmark` regenerates the fixture before it runs. `mise fixture` regenerates
+it for manual builds. The directory is gitignored, and `tsconfig.json` excludes it
+from type checking.
 
 ## Bundler Stack
 
@@ -53,9 +68,10 @@ and the omit slots means that tool its own bunder or its own transpiler:
 ```sh
 mise install
 nub install
+mise fixture
 mise benchmark
 mise diagram
 ```
 
-`mise benchmark` runs hyperfine (5 warmup runs, 10 measured runs) and
-regenerates [results.md](results.md). `mise diagram` regenerates [diagram.svg](diagram.svg).
+`mise benchmark` regenerates `src/fixture/` and then runs hyperfine (5 warmup runs, 10 measured runs),
+rewriting [results.md](results.md). `mise diagram` regenerates [diagram.svg](diagram.svg).
