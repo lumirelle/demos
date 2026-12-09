@@ -104,6 +104,12 @@ const groups: Group[] = [
         args: ['build', '--config', 'tools/rspack/rspack.config.js'],
       },
       {
+        label: 'farm',
+        name: 'farm',
+        workspace: 'farm',
+        args: ['build', '--config', 'tools/farm/farm.config.ts'],
+      },
+      {
         // `bun build` is Bun's own bundler; the binary comes from mise, not a workspace.
         label: 'bun',
         name: 'bun',

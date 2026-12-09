@@ -22,7 +22,8 @@ build-tools/
 │   ├── rolldown.config.ts    #   rolldown: strips types itself, no plugin
 │   ├── vite.config.ts        #   vite: library mode
 │   ├── tsup.config.ts        #   tsup
-│   └── rspack.config.js      #   rspack: webpack-shaped config, built-in swc
+│   ├── rspack.config.js      #   rspack: webpack-shaped config, built-in swc
+│   └── farm.config.ts        #   farm: `compilation` options only
 ├── tsconfig.json             # General compiler options
 ├── tsconfig.check.json       # Compiler options for the checker fixture
 ├── mise.toml                 # Tools + benchmark task
@@ -49,15 +50,19 @@ The tools are reported in two groups because they do different jobs:
 > [!Note]
 > Bundler output is not byte-identical between tools: `esbuild` and
 > `esbuild-loader` drop comments, `rolldown`, `vite` and `bun` prepend a
-> `// src/index.ts` banner, `parcel` adds its own module runtime, and `tsdown` /
-> `unbuild` write `.mjs` while the rest write `.js`. No tool minifies.
+> `// src/index.ts` banner, `parcel` and `farm` add their own module runtime, and
+> `tsdown` / `unbuild` write `.mjs` while the rest write `.js`. No tool minifies.
 >
-> `parcel` runs with `--no-cache` so its persistent cache does not make later runs
-> cheaper than the uncached tools. 
+> `parcel` runs with `--no-cache` and `farm` sets `persistentCache: false` so their
+> persistent module caches do not make later runs cheaper than the uncached tools.
 >
 > `bun` is launched straight from the mise-installed binary, while the npm tools start
 > through their `node_modules/.bin` shim, which may costs an extra process launch; 
 > read the top of the table with that in mind.
+>
+> `farm`'s Rust compiler does the bundling, but its CLI is a Node process: loading
+> `@farmfe/core` alone costs roughly 150 ms on this fixture, so most of its row is
+> startup rather than compilation.
 
 > [!Note]
 > Two `nub install` workarounds live in this demo:

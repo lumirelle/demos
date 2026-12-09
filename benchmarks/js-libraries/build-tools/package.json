@@ -17,6 +17,8 @@
     ],
     "catalogs": {
       "build": {
+        "@farmfe/cli": "^2.0.0",
+        "@farmfe/core": "^2.0.2",
         "@rollup/plugin-swc": "^0.4.1",
         "@rspack/cli": "^2.3.6",
         "@rspack/core": "^2.3.6",

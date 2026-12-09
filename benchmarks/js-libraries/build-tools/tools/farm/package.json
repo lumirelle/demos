@@ -1,0 +1,10 @@
+{
+  "name": "@build-tools/farm",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@farmfe/cli": "catalog:build",
+    "@farmfe/core": "catalog:build"
+  }
+}
