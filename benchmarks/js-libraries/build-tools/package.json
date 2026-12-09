@@ -3,17 +3,17 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
-  "packageManager": "nub@0.9.6",
+  "packageManager": "nub@0.11.4",
   "devEngines": {
     "packageManager": {
       "name": "nub",
-      "version": "^0.9.6",
+      "version": "^0.11.4",
       "onFail": "ignore"
     }
   },
   "workspaces": {
     "packages": [
-      "tools/*"
+      "bundlers/*"
     ],
     "catalogs": {
       "build": {
@@ -59,7 +59,11 @@
     }
   },
   "allowScripts": {
-    "@swc/core": true,
-    "lmdb": false
+    "@parcel/watcher": false,
+    "@swc/core": false,
+    "core-js": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false
   }
 }

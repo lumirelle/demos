@@ -43,7 +43,7 @@ const nodes = [
   { id: 'bun', column: 'bundler', y: 810, label: 'bun', sub: 'Zig · transform and bundling included' },
 
   // 3 · wrappers
-  { id: 'tsdown', column: 'wrapper', y: 380, label: 'tsdown', sub: '+ rolldown-plugin-dts' },
+  { id: 'tsdown', column: 'wrapper', y: 380, label: 'tsdown', sub: 'thin config layer over rolldown' },
   { id: 'vite', column: 'wrapper', y: 460, label: 'vite', sub: 'rolldown since v8' },
   { id: 'tsup', column: 'wrapper', y: 560, label: 'tsup', sub: 'esbuild does the bundling' },
   { id: 'unbuild', column: 'wrapper', y: 660, label: 'unbuild', sub: 'rollup + mkdist' },
@@ -144,7 +144,7 @@ for (const node of nodes) {
 }
 
 parts.push(
-  `<text x="50" y="${HEIGHT - 42}" font-size="11" fill="#868e96">Solid = current runtime path; dashed = partial use (.d.ts) or historical path (vite 7 and earlier).</text>`,
+  `<text x="50" y="${HEIGHT - 42}" font-size="11" fill="#868e96">Solid = current runtime path; dashed = the same engine used twice, or historical path (vite 7 and earlier).</text>`,
   `<text x="50" y="${HEIGHT - 24}" font-size="11" fill="#868e96">Thin wrappers are not separate boxes: the rspack / farm / parcel CLIs only read config and drive their own core.</text>`,
   '</svg>',
 )

@@ -2,8 +2,8 @@
  * @type {import('@rspack/core').Configuration}
  */
 export default {
-  // Bundle only: no minification, no tree shaking, no source maps.
-  mode: 'none',
+  // rspack's default mode, so its optimizations (tree shaking, minification) stay on.
+  mode: 'production',
   target: 'node',
   entry: { index: './src/index.ts' },
   output: {

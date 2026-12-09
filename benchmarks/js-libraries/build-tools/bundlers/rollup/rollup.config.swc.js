@@ -11,7 +11,6 @@ export default {
   plugins: [
     swc({
       jsc: { target: 'esnext', parser: { syntax: 'typescript' } },
-      minify: false,
     }),
   ],
   external: [/^node:/],

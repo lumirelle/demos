@@ -12,11 +12,7 @@ export default defineConfig({
       targetEnv: 'node',
     },
     // `farm build` runs in production mode, where minify, tree shaking,
-    // sourcemaps and cache are all on by default; this group turns all three off.
-    minify: false,
-    treeShaking: false,
-    sourcemap: false,
-    persistentCache: false,
+    // sourcemaps and persistent cache are all on by default. They stay on.
     // Keep hyperfine's output limited to the tool rows.
     progress: false,
   },

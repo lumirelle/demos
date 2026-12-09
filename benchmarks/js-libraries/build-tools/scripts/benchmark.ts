@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -15,13 +15,17 @@ interface Tool {
   /** Executable name, resolved from the owning workspace's `node_modules/.bin`. */
   name: string
   args: string[]
-  /** Workspace folder under `tools/` that owns the executable. Omit for mise-provided binaries. */
+  /** Workspace folder under `bundlers/` that owns the executable. Omit for mise-provided binaries. */
   workspace?: string
+  /** Primary file the tool writes, relative to the project root. */
+  output?: string
 }
 
 interface Group {
   name: string
   summary: string
+  /** Optional blockquote printed right after the summary, one string per line. */
+  note?: string[]
   tools: Tool[]
 }
 
@@ -42,38 +46,54 @@ interface Group {
 const groups: Group[] = [
   {
     name: 'Bundler',
-    summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `tools/<bundler>/` '
-      + '(or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking '
-      + 'and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The three `webpack` rows '
+    summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `bundlers/<bundler>/` '
+      + '(or with command-line flags for `esbuild`, `parcel` and `bun`). Only the output shape is pinned: one entry, '
+      + 'one ESM file, Node target, no declaration files. Minification, tree shaking, source maps and caches stay at '
+      + 'each tool\'s defaults, so these rows measure out-of-the-box behaviour rather than a levelled playing field. '
+      + 'Labels read `tool [underlying bundler] (transpiler)`. The three `webpack` rows '
       + 'share one config and differ only in the TypeScript transpiler (`typescript6` is the one that borrows the '
       + 'classic compiler API); the three `rollup` rows differ the same way, with `typescript6` standing for '
       + '`ts.transpileModule` from `@typescript/typescript6`.',
+    note: [
+      '[!Note]',
+      '`bun` is launched straight from the mise-installed binary, while the npm tools start',
+      'through their `node_modules/.bin` shim, which may cost an extra process launch;',
+      'read the top of the table with that in mind.',
+      '',
+      '`farm`\'s Rust compiler does the bundling, but its CLI is a Node process: loading',
+      '`@farmfe/core` alone costs roughly 150 ms on this fixture, so most of its row is',
+      'startup rather than compilation.',
+    ],
     tools: [
       // Three webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
-      // because `typescript@7.0.2` no longer exports one; see tools/webpack/webpack.config.js.
+      // because `typescript@7.0.2` no longer exports one; see bundlers/webpack/webpack.config.js.
       {
         label: 'webpack (typescript6)',
         name: 'webpack',
         workspace: 'webpack',
-        args: ['--env', 'loader=ts-loader', '--config', 'tools/webpack/webpack.config.js'],
+        args: ['--env', 'loader=ts-loader', '--config', 'bundlers/webpack/webpack.config.js'],
+        output: 'dist/webpack/ts-loader/index.js',
       },
       {
         label: 'webpack (swc)',
         name: 'webpack',
         workspace: 'webpack',
-        args: ['--env', 'loader=swc-loader', '--config', 'tools/webpack/webpack.config.js'],
+        args: ['--env', 'loader=swc-loader', '--config', 'bundlers/webpack/webpack.config.js'],
+        output: 'dist/webpack/swc-loader/index.js',
       },
       {
         label: 'webpack (esbuild)',
         name: 'webpack',
         workspace: 'webpack',
-        args: ['--env', 'loader=esbuild-loader', '--config', 'tools/webpack/webpack.config.js'],
+        args: ['--env', 'loader=esbuild-loader', '--config', 'bundlers/webpack/webpack.config.js'],
+        output: 'dist/webpack/esbuild-loader/index.js',
       },
       {
         label: 'esbuild',
         name: 'esbuild',
         workspace: 'esbuild',
         args: ['src/index.ts', '--bundle', '--format=esm', '--platform=node', '--outfile=dist/esbuild/index.js'],
+        output: 'dist/esbuild/index.js',
       },
       {
         label: 'parcel (swc)',
@@ -83,52 +103,56 @@ const groups: Group[] = [
           'build',
           'src/index.ts',
           // The `node` target in package.json marks builtins external and pins the
-          // output to one ESM file. `--no-cache` keeps runs comparable with the
-          // uncached tools, and `--cache-dir` keeps Parcel's LMDB files inside the
-          // workspace instead of at the repository root.
+          // output to one ESM file. `--cache-dir` only relocates Parcel's LMDB files
+          // into the workspace; caching itself stays on, at Parcel's default.
           '--target',
           'node',
-          '--no-cache',
-          '--no-source-maps',
           '--cache-dir',
-          'tools/parcel/.parcel-cache',
+          'bundlers/parcel/.parcel-cache',
         ],
+        output: 'dist/parcel/index.js',
       },
       {
         label: 'vite [rolldown] (oxc)',
         name: 'vite',
         workspace: 'vite',
-        args: ['build', '--config', 'tools/vite/vite.config.ts'],
+        args: ['build', '--config', 'bundlers/vite/vite.config.ts'],
+        output: 'dist/vite/index.js',
       },
       {
         label: 'tsup [esbuild]',
         name: 'tsup',
         workspace: 'tsup',
-        args: ['--config', 'tools/tsup/tsup.config.ts'],
+        args: ['--config', 'bundlers/tsup/tsup.config.ts'],
+        output: 'dist/tsup/index.js',
       },
       {
         label: 'rspack (swc)',
         name: 'rspack',
         workspace: 'rspack',
-        args: ['build', '--config', 'tools/rspack/rspack.config.js'],
+        args: ['build', '--config', 'bundlers/rspack/rspack.config.js'],
+        output: 'dist/rspack/index.js',
       },
       {
         label: 'farm (swc)',
         name: 'farm',
         workspace: 'farm',
-        args: ['build', '--config', 'tools/farm/farm.config.ts'],
+        args: ['build', '--config', 'bundlers/farm/farm.config.ts'],
+        output: 'dist/farm/index.js',
       },
       {
         // `bun build` is Bun's own bundler; the binary comes from mise, not a workspace.
         label: 'bun',
         name: 'bun',
         args: ['build', 'src/index.ts', '--outdir', 'dist/bun', '--format=esm', '--target=node'],
+        output: 'dist/bun/index.js',
       },
       {
         label: 'rollup (swc)',
         name: 'rollup',
         workspace: 'rollup',
-        args: ['--config', 'tools/rollup/rollup.config.swc.js'],
+        args: ['--config', 'bundlers/rollup/rollup.config.swc.js'],
+        output: 'dist/rollup/swc.js',
       },
       {
         // tsc as a plain transpiler: `ts.transpileModule`, no Program, no type check.
@@ -136,17 +160,37 @@ const groups: Group[] = [
         label: 'rollup (typescript6)',
         name: 'rollup',
         workspace: 'rollup',
-        args: ['--config', 'tools/rollup/rollup.config.typescript.js'],
+        args: ['--config', 'bundlers/rollup/rollup.config.typescript.js'],
+        output: 'dist/rollup/typescript.js',
       },
       {
         label: 'rollup (esbuild)',
         name: 'rollup',
         workspace: 'rollup',
-        args: ['--config', 'tools/rollup/rollup.config.esbuild.js'],
+        args: ['--config', 'bundlers/rollup/rollup.config.esbuild.js'],
+        output: 'dist/rollup/esbuild.js',
       },
-      { label: 'rolldown (oxc)', name: 'rolldown', workspace: 'rolldown', args: ['--config', 'tools/rolldown/rolldown.config.ts'] },
-      { label: 'tsdown [rolldown] (oxc)', name: 'tsdown', workspace: 'tsdown', args: ['--config', 'tools/tsdown/tsdown.config.ts'] },
-      { label: 'unbuild [rollup] (esbuild)', name: 'unbuild', workspace: 'unbuild', args: ['--config', 'tools/unbuild/build.config.ts'] },
+      {
+        label: 'rolldown (oxc)',
+        name: 'rolldown',
+        workspace: 'rolldown',
+        args: ['--config', 'bundlers/rolldown/rolldown.config.ts'],
+        output: 'dist/rolldown/index.js',
+      },
+      {
+        label: 'tsdown [rolldown] (oxc)',
+        name: 'tsdown',
+        workspace: 'tsdown',
+        args: ['--config', 'bundlers/tsdown/tsdown.config.ts'],
+        output: 'dist/tsdown/index.mjs',
+      },
+      {
+        label: 'unbuild [rollup] (esbuild)',
+        name: 'unbuild',
+        workspace: 'unbuild',
+        args: ['--config', 'bundlers/unbuild/build.config.ts'],
+        output: 'dist/unbuild/index.mjs',
+      },
     ],
   },
   {
@@ -187,7 +231,7 @@ interface Measurement {
 }
 
 function runBenchmark(): Measurement[] {
-  const workDir = mkdtempSync(path.join(tmpdir(), 'build-tools-benchmark-'))
+  const workDir = mkdtempSync(path.join(os.tmpdir(), 'build-tools-benchmark-'))
   const binDir = path.join(projectRoot, 'node_modules', '.bin')
 
   try {
@@ -269,7 +313,7 @@ function executable(tool: Tool): string {
  */
 function resolveShim(tool: Tool): string {
   if (tool.workspace) {
-    const dir = `tools/${tool.workspace}/node_modules/.bin`
+    const dir = `bundlers/${tool.workspace}/node_modules/.bin`
     const shim = probe(path.join(projectRoot, dir), tool.name)
     if (shim === undefined) throw new Error(`could not find ${tool.name} in ${dir}`)
     // Forward slashes: hyperfine on Windows resolves the program itself and chokes on `\`.
@@ -301,8 +345,43 @@ function toPosix(value: string): string {
   return value.split(path.sep).join('/')
 }
 
+/** Host metadata, so a report can be read against the machine that produced it. */
+function hostLine(): string {
+  const cpus = os.cpus()
+  const cpu = cpus[0]?.model.trim() ?? 'unknown CPU'
+  const osName = os.version().startsWith('Windows') ? os.version() : `${os.type()} ${os.release()}`
+  const memoryGiB = (os.totalmem() / 1024 ** 3).toFixed(1)
+  return `Host: ${osName} (${os.arch()}) · ${cpu} (${cpus.length} threads) · ${memoryGiB} GiB RAM · Node ${process.version}`
+}
+
 function formatMs(value: number): string {
   return value.toFixed(1)
+}
+
+function formatBytes(bytes: number): string {
+  return `${(bytes / 1000).toFixed(1)} kB`
+}
+
+interface Artifact {
+  /** Output path relative to the project root, with forward slashes. */
+  file: string
+  bytes: number
+  sourceMap: boolean
+}
+
+/** Reads the primary output recorded for `tool`; undefined when the build wrote nothing. */
+function readArtifact(tool: Tool): Artifact | undefined {
+  if (tool.output === undefined) return undefined
+
+  const file = path.join(projectRoot, tool.output)
+  if (!existsSync(file)) return undefined
+
+  return {
+    file: toPosix(tool.output),
+    bytes: statSync(file).size,
+    // Parcel writes an external map; watch for inline ones too.
+    sourceMap: existsSync(`${file}.map`) || readFileSync(file, 'utf8').includes('sourceMappingURL=data:'),
+  }
 }
 
 function compare(meanMs: number, baselineMs: number): { relative: string; factor: string } {
@@ -334,48 +413,52 @@ const markdown: string[] = [
   '',
   `Generated on ${new Date().toISOString()} with hyperfine (${warmup} warmup runs, ${runs} measured runs).`,
   '',
+  hostLine(),
+  '',
   'Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, '
     + 'while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. '
     + 'Each group is compared against its own fastest tool; timings across groups use different inputs and are not comparable.',
-  '',
-  '## Summary',
-  '',
-  '| Group | Tool | Mean wall time [ms] | Relative | Factor |',
-  '| --- | --- | ---: | ---: | --- |',
 ]
 
 for (const { group, measurements: groupMeasurements } of grouped) {
   const baseline = groupMeasurements[0]
-
-  for (const measurement of groupMeasurements) {
-    const comparison = compare(measurement.meanMs, baseline.meanMs)
-
-    markdown.push(
-      `| ${group.name} | \`${measurement.tool.label}\` | ${formatMs(measurement.meanMs)} | `
-      + `${comparison.relative} | ${comparison.factor} |`,
-    )
-  }
-}
-
-for (const { group, measurements: groupMeasurements } of grouped) {
-  const baseline = groupMeasurements[0]
+  if (baseline === undefined) continue
 
   markdown.push(
     '',
     `## ${group.name}`,
     '',
     group.summary,
+  )
+
+  if (group.note !== undefined) {
+    markdown.push('', ...group.note.map((line) => (line === '' ? '>' : `> ${line}`)))
+  }
+
+  // Only groups whose tools produce a bundle get artifact columns.
+  const withArtifacts = group.tools.some((tool) => tool.output !== undefined)
+
+  markdown.push(
     '',
-    '| Command | Mean wall time [ms] | Relative | Factor |',
-    '| --- | ---: | ---: | --- |',
+    withArtifacts
+      ? '| Command | Mean wall time [ms] | Relative | Factor | Output | Size | Source map |'
+      : '| Command | Mean wall time [ms] | Relative | Factor |',
+    withArtifacts
+      ? '| --- | ---: | ---: | --- | --- | ---: | :---: |'
+      : '| --- | ---: | ---: | --- |',
   )
 
   for (const measurement of groupMeasurements) {
     const comparison = compare(measurement.meanMs, baseline.meanMs)
     const mean = `${formatMs(measurement.meanMs)} ± ${formatMs(measurement.stddevMs)}`
+    const artifact = readArtifact(measurement.tool)
+    const cells = artifact === undefined
+      ? ['—', '—', '—']
+      : [`\`${artifact.file}\``, formatBytes(artifact.bytes), artifact.sourceMap ? 'yes' : 'no']
 
     markdown.push(
-      `| \`${measurement.tool.label}\` | ${mean} | ${comparison.relative} | ${comparison.factor} |`,
+      `| \`${measurement.tool.label}\` | ${mean} | ${comparison.relative} | ${comparison.factor} |`
+        + (withArtifacts ? ` ${cells.join(' | ')} |` : ''),
     )
   }
 }

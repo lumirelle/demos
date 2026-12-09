@@ -3,7 +3,6 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   build: {
-    // Library mode: one entry, one ESM file, no minification, no declaration files.
     lib: {
       entry: fileURLToPath(new URL('../../src/index.ts', import.meta.url)),
       formats: ['es'],
@@ -11,9 +10,6 @@ export default defineConfig({
     },
     outDir: fileURLToPath(new URL('../../dist/vite', import.meta.url)),
     target: 'esnext',
-    minify: false,
-    sourcemap: false,
-    emptyOutDir: true,
     rollupOptions: {
       external: [/^node:/],
     },

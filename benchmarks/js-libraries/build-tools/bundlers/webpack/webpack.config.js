@@ -20,7 +20,7 @@ const loaders = {
       transpileOnly: true,
       compiler: '@typescript/typescript6',
       compilerOptions: { module: 'esnext' },
-      configFile: 'tools/webpack/tsconfig.tsload.json',
+      configFile: 'bundlers/webpack/tsconfig.tsload.json',
     },
   },
   'swc-loader': {
@@ -45,10 +45,9 @@ export default (env = {}) => {
   }
 
   return {
-    // Bundle only: no minification, no tree shaking, no source maps. Every tool
-    // in the Bundler group is configured the same way.
-    mode: 'none',
-    devtool: false,
+    // webpack's default mode: its optimizations (tree shaking, minification) stay
+    // on, so the row measures webpack as it behaves when nothing is tuned.
+    mode: 'production',
     target: 'node',
     entry: './src/index.ts',
     output: {

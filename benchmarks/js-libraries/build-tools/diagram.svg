@@ -79,7 +79,7 @@
 <text x="485" y="850" text-anchor="middle" font-size="10" fill="#6c757d">Zig · transform and bundling included</text>
 <rect x="700" y="380" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
 <text x="805" y="402" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">tsdown</text>
-<text x="805" y="420" text-anchor="middle" font-size="10" fill="#6c757d">+ rolldown-plugin-dts</text>
+<text x="805" y="420" text-anchor="middle" font-size="10" fill="#6c757d">thin config layer over rolldown</text>
 <rect x="700" y="460" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
 <text x="805" y="482" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">vite</text>
 <text x="805" y="500" text-anchor="middle" font-size="10" fill="#6c757d">rolldown since v8</text>
@@ -89,6 +89,6 @@
 <rect x="700" y="660" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
 <text x="805" y="682" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">unbuild</text>
 <text x="805" y="700" text-anchor="middle" font-size="10" fill="#6c757d">rollup + mkdist</text>
-<text x="50" y="902" font-size="11" fill="#868e96">Solid = current runtime path; dashed = partial use (.d.ts) or historical path (vite 7 and earlier).</text>
+<text x="50" y="902" font-size="11" fill="#868e96">Solid = current runtime path; dashed = the same engine used twice, or historical path (vite 7 and earlier).</text>
 <text x="50" y="920" font-size="11" fill="#868e96">Thin wrappers are not separate boxes: the rspack / farm / parcel CLIs only read config and drive their own core.</text>
 </svg>
