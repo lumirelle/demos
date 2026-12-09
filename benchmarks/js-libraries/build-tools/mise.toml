@@ -12,3 +12,7 @@ bun = "latest"
 [tasks.benchmark]
 description = 'Benchmark the build and check tools, then regenerate results.md.'
 run = 'nub scripts/benchmark.ts'
+
+[tasks.diagram]
+description = 'Regenerate diagram.svg from scripts/diagram.mjs.'
+run = 'node scripts/diagram.mjs'

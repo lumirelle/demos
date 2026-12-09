@@ -25,37 +25,52 @@ interface Group {
   tools: Tool[]
 }
 
-/** Tools are grouped by what they actually do; the workloads are not comparable across groups. */
+/**
+ * Tools are grouped by what they actually do; the workloads are not comparable across
+ * groups.
+ *
+ * Labels follow `tool [underlying bundler] (transpiler)`, and a bracket or parenthesis
+ * is dropped when that slot is the tool itself. So `rolldown (oxc)` says rolldown is
+ * its own bundler but borrows oxc to strip types, while `tsdown [rolldown] (oxc)` says
+ * tsdown is a wrapper around rolldown's oxc. Two rows can share a tool and differ only
+ * in the parenthesis: `webpack (swc)` and `webpack (esbuild)`.
+ *
+ * TypeScript never appears bare: the slot reads `typescript6`, `typescript-native` or
+ * `typescript7`, because this repo carries both the classic compiler and the Go-native
+ * v7 build and the rows use different ones.
+ */
 const groups: Group[] = [
   {
     name: 'Bundler',
     summary: 'Bundles `src/index.ts` with each bundler\'s own configuration under `tools/<bundler>/` '
       + '(or with command-line flags for `esbuild`, `parcel` and `bun`), with no minification, no tree shaking '
-      + 'and no declaration files. The four `webpack` rows share one config and differ only in the TypeScript '
-      + 'transpiler.',
+      + 'and no declaration files. Labels read `tool [underlying bundler] (transpiler)`. The four `webpack` rows '
+      + 'share one config and differ only in the TypeScript transpiler (`typescript6` and `typescript-native` are '
+      + 'the two rows that borrow the classic compiler API); the three `rollup` rows differ the same way, with '
+      + '`typescript6` standing for `ts.transpileModule` from `@typescript/typescript6`.',
     tools: [
       // Four webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
-      // because `typescript@7` no longer exports one; see tools/webpack/webpack.config.js.
+      // because `typescript@7.0.2` no longer exports one; see tools/webpack/webpack.config.js.
       {
-        label: 'webpack (ts-loader + typescript6)',
+        label: 'webpack (typescript6)',
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=ts-loader', '--config', 'tools/webpack/webpack.config.js'],
       },
       {
-        label: 'webpack (ts-loader + native bridge)',
+        label: 'webpack (typescript-native)',
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=ts-loader-native', '--config', 'tools/webpack/webpack.config.js'],
       },
       {
-        label: 'webpack (swc-loader)',
+        label: 'webpack (swc)',
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=swc-loader', '--config', 'tools/webpack/webpack.config.js'],
       },
       {
-        label: 'webpack (esbuild-loader)',
+        label: 'webpack (esbuild)',
         name: 'webpack',
         workspace: 'webpack',
         args: ['--env', 'loader=esbuild-loader', '--config', 'tools/webpack/webpack.config.js'],
@@ -67,7 +82,7 @@ const groups: Group[] = [
         args: ['src/index.ts', '--bundle', '--format=esm', '--platform=node', '--outfile=dist/esbuild/index.js'],
       },
       {
-        label: 'parcel',
+        label: 'parcel (swc)',
         name: 'parcel',
         workspace: 'parcel',
         args: [
@@ -86,25 +101,25 @@ const groups: Group[] = [
         ],
       },
       {
-        label: 'vite',
+        label: 'vite [rolldown] (oxc)',
         name: 'vite',
         workspace: 'vite',
         args: ['build', '--config', 'tools/vite/vite.config.ts'],
       },
       {
-        label: 'tsup',
+        label: 'tsup [esbuild]',
         name: 'tsup',
         workspace: 'tsup',
         args: ['--config', 'tools/tsup/tsup.config.ts'],
       },
       {
-        label: 'rspack',
+        label: 'rspack (swc)',
         name: 'rspack',
         workspace: 'rspack',
         args: ['build', '--config', 'tools/rspack/rspack.config.js'],
       },
       {
-        label: 'farm',
+        label: 'farm (swc)',
         name: 'farm',
         workspace: 'farm',
         args: ['build', '--config', 'tools/farm/farm.config.ts'],
@@ -115,18 +130,39 @@ const groups: Group[] = [
         name: 'bun',
         args: ['build', 'src/index.ts', '--outdir', 'dist/bun', '--format=esm', '--target=node'],
       },
-      { label: 'rollup (swc)', name: 'rollup', workspace: 'rollup', args: ['--config', 'tools/rollup/rollup.config.js'] },
-      { label: 'rolldown', name: 'rolldown', workspace: 'rolldown', args: ['--config', 'tools/rolldown/rolldown.config.ts'] },
-      { label: 'tsdown', name: 'tsdown', workspace: 'tsdown', args: ['--config', 'tools/tsdown/tsdown.config.ts'] },
-      { label: 'unbuild', name: 'unbuild', workspace: 'unbuild', args: ['--config', 'tools/unbuild/build.config.ts'] },
+      {
+        label: 'rollup (swc)',
+        name: 'rollup',
+        workspace: 'rollup',
+        args: ['--config', 'tools/rollup/rollup.config.swc.js'],
+      },
+      {
+        // tsc as a plain transpiler: `ts.transpileModule`, no Program, no type check.
+        // `@typescript/typescript6`, the same compiler the `typescript6` webpack row uses.
+        label: 'rollup (typescript6)',
+        name: 'rollup',
+        workspace: 'rollup',
+        args: ['--config', 'tools/rollup/rollup.config.typescript.js'],
+      },
+      {
+        label: 'rollup (esbuild)',
+        name: 'rollup',
+        workspace: 'rollup',
+        args: ['--config', 'tools/rollup/rollup.config.esbuild.js'],
+      },
+      { label: 'rolldown (oxc)', name: 'rolldown', workspace: 'rolldown', args: ['--config', 'tools/rolldown/rolldown.config.ts'] },
+      { label: 'tsdown [rolldown] (oxc)', name: 'tsdown', workspace: 'tsdown', args: ['--config', 'tools/tsdown/tsdown.config.ts'] },
+      { label: 'unbuild [rollup] (esbuild)', name: 'unbuild', workspace: 'unbuild', args: ['--config', 'tools/unbuild/build.config.ts'] },
     ],
   },
   {
     name: 'Check',
-    summary: 'Type-checks the type-heavy `src/types/` fixture (`tsconfig.check.json`) without emitting files. These tools only report diagnostics; they never produce a bundle.',
+    summary: 'Type-checks the type-heavy `src/types/` fixture (`tsconfig.check.json`) without emitting files. '
+      + 'These tools only report diagnostics; they never produce a bundle. Both rows follow the TypeScript 7 '
+      + 'line: `tsc` is the Go-native v7 compiler, `tsrs` a Rust port of it.',
     tools: [
-      { label: 'tsc --noEmit -p tsconfig.check.json', name: 'tsc', args: ['--noEmit', '-p', 'tsconfig.check.json'] },
-      { label: 'tsrs --noEmit --fast -p tsconfig.check.json', name: 'tsrs', args: ['--noEmit', '--fast', '-p', 'tsconfig.check.json'] },
+      { label: 'tsc (typescript7)', name: 'tsc', args: ['--noEmit', '-p', 'tsconfig.check.json'] },
+      { label: 'tsrs (typescript7)', name: 'tsrs', args: ['--noEmit', '--fast', '-p', 'tsconfig.check.json'] },
     ],
   },
 ]

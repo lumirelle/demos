@@ -6,6 +6,9 @@
   "devDependencies": {
     "@rollup/plugin-swc": "catalog:build",
     "@swc/core": "catalog:build",
-    "rollup": "catalog:build"
+    "@typescript/typescript6": "^6.0.2",
+    "esbuild": "catalog:build",
+    "rollup": "catalog:build",
+    "rollup-plugin-esbuild": "catalog:build"
   }
 }

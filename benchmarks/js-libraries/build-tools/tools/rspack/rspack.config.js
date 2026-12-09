@@ -1,9 +1,4 @@
 /**
- * rspack takes webpack's configuration shape, so this mirrors
- * `tools/webpack/webpack.config.js` with the one difference that matters here:
- * the TypeScript transform is rspack's built-in swc loader instead of a
- * separately installed `swc-loader`.
- *
  * @type {import('@rspack/core').Configuration}
  */
 export default {

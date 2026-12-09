@@ -28,6 +28,7 @@
         "parcel": "^2.16.4",
         "rolldown": "^1.4.0",
         "rollup": "^4.70.0",
+        "rollup-plugin-esbuild": "^6.2.1",
         "swc-loader": "^0.2.7",
         "ts-loader": "^9.6.2",
         "tsdown": "^0.23.7",
@@ -47,9 +48,6 @@
   "devDependencies": {
     "@types/node": "catalog:types",
     "tsrs": "catalog:types",
-    "typescript": "catalog:types"
-  },
-  "overrides": {
     "typescript": "catalog:types"
   },
   "targets": {

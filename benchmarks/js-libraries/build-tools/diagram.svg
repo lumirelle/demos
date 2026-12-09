@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="944" viewBox="0 0 960 944" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect width="960" height="944" fill="#ffffff" />
+<text x="480" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">How the Benchmarked Build Tools Stack</text>
+<text x="140" y="80" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">1 · Transpiler</text>
+<line x1="50" y1="96" x2="230" y2="96" stroke="#dee2e6" stroke-width="2" />
+<text x="485" y="80" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">2 · Bundler</text>
+<line x1="370" y1="96" x2="600" y2="96" stroke="#dee2e6" stroke-width="2" />
+<text x="805" y="80" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">3 · Wrapper</text>
+<line x1="700" y1="96" x2="910" y2="96" stroke="#dee2e6" stroke-width="2" />
+<path d="M 230 156 C 300 156, 300 156, 370 156" fill="none" stroke="#c92a2a" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="156" r="3" fill="#c92a2a" />
+<path d="M 230 156 C 300 156, 300 246, 370 246" fill="none" stroke="#c92a2a" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="246" r="3" fill="#c92a2a" />
+<path d="M 230 236 C 300 236, 300 156, 370 156" fill="none" stroke="#1971c2" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="156" r="3" fill="#1971c2" />
+<path d="M 230 236 C 300 236, 300 246, 370 246" fill="none" stroke="#1971c2" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="246" r="3" fill="#1971c2" />
+<path d="M 230 236 C 300 236, 300 346, 370 346" fill="none" stroke="#868e96" stroke-width="1.8" opacity="0.8" stroke-dasharray="6 5" />
+<circle cx="370" cy="346" r="3" fill="#868e96" />
+<path d="M 230 366 C 300 366, 300 156, 370 156" fill="none" stroke="#e8590c" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="156" r="3" fill="#e8590c" />
+<path d="M 230 366 C 300 366, 300 246, 370 246" fill="none" stroke="#e8590c" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="246" r="3" fill="#e8590c" />
+<path d="M 230 366 C 300 366, 300 536, 370 536" fill="none" stroke="#e8590c" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="536" r="3" fill="#e8590c" />
+<path d="M 230 366 C 300 366, 300 636, 370 636" fill="none" stroke="#e8590c" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="636" r="3" fill="#e8590c" />
+<path d="M 230 366 C 300 366, 300 736, 370 736" fill="none" stroke="#e8590c" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="736" r="3" fill="#e8590c" />
+<path d="M 230 506 C 300 506, 300 436, 370 436" fill="none" stroke="#2f9e44" stroke-width="1.8" opacity="0.8" />
+<circle cx="370" cy="436" r="3" fill="#2f9e44" />
+<path d="M 600 436 C 650 436, 650 406, 700 406" fill="none" stroke="#868e96" stroke-width="1.8" opacity="0.8" />
+<circle cx="700" cy="406" r="3" fill="#868e96" />
+<path d="M 600 436 C 650 436, 650 486, 700 486" fill="none" stroke="#868e96" stroke-width="1.8" opacity="0.8" />
+<circle cx="700" cy="486" r="3" fill="#868e96" />
+<path d="M 600 346 C 650 346, 650 586, 700 586" fill="none" stroke="#1971c2" stroke-width="1.8" opacity="0.8" />
+<circle cx="700" cy="586" r="3" fill="#1971c2" />
+<path d="M 600 246 C 650 246, 650 686, 700 686" fill="none" stroke="#7048e8" stroke-width="1.8" opacity="0.8" />
+<circle cx="700" cy="686" r="3" fill="#7048e8" />
+<path d="M 600 246 C 650 246, 650 486, 700 486" fill="none" stroke="#7048e8" stroke-width="1.8" opacity="0.8" stroke-dasharray="6 5" />
+<circle cx="700" cy="486" r="3" fill="#7048e8" />
+<path d="M 600 246 C 650 246, 650 586, 700 586" fill="none" stroke="#7048e8" stroke-width="1.8" opacity="0.8" stroke-dasharray="6 5" />
+<circle cx="700" cy="586" r="3" fill="#7048e8" />
+<rect x="50" y="130" width="180" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="140" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">TypeScript 6</text>
+<text x="140" y="170" text-anchor="middle" font-size="10" fill="#6c757d">6.0.2 · tsc / ts-loader</text>
+<rect x="50" y="210" width="180" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="140" y="232" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">esbuild</text>
+<text x="140" y="250" text-anchor="middle" font-size="10" fill="#6c757d">Go · same package as the bundler</text>
+<rect x="50" y="340" width="180" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="140" y="362" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">swc</text>
+<text x="140" y="380" text-anchor="middle" font-size="10" fill="#6c757d">Rust · transform + minify</text>
+<rect x="50" y="480" width="180" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="140" y="502" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">oxc</text>
+<text x="140" y="520" text-anchor="middle" font-size="10" fill="#6c757d">Rust · rolldown's core</text>
+<rect x="370" y="130" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="152" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">webpack</text>
+<text x="485" y="170" text-anchor="middle" font-size="10" fill="#6c757d">JS · one loader per transpiler</text>
+<rect x="370" y="220" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="242" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">rollup</text>
+<text x="485" y="260" text-anchor="middle" font-size="10" fill="#6c757d">JS · one plugin per transpiler</text>
+<rect x="370" y="320" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="342" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">esbuild</text>
+<text x="485" y="360" text-anchor="middle" font-size="10" fill="#6c757d">Go · built-in transform</text>
+<rect x="370" y="410" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="432" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">rolldown</text>
+<text x="485" y="450" text-anchor="middle" font-size="10" fill="#6c757d">Rust · built-in oxc</text>
+<rect x="370" y="510" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="532" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">rspack</text>
+<text x="485" y="550" text-anchor="middle" font-size="10" fill="#6c757d">Rust · built-in swc loader</text>
+<rect x="370" y="610" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="632" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">farm</text>
+<text x="485" y="650" text-anchor="middle" font-size="10" fill="#6c757d">Rust · swc transform</text>
+<rect x="370" y="710" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="732" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">parcel</text>
+<text x="485" y="750" text-anchor="middle" font-size="10" fill="#6c757d">Rust core · swc transform</text>
+<rect x="370" y="810" width="230" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="485" y="832" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">bun</text>
+<text x="485" y="850" text-anchor="middle" font-size="10" fill="#6c757d">Zig · transform and bundling included</text>
+<rect x="700" y="380" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="805" y="402" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">tsdown</text>
+<text x="805" y="420" text-anchor="middle" font-size="10" fill="#6c757d">+ rolldown-plugin-dts</text>
+<rect x="700" y="460" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="805" y="482" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">vite</text>
+<text x="805" y="500" text-anchor="middle" font-size="10" fill="#6c757d">rolldown since v8</text>
+<rect x="700" y="560" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="805" y="582" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">tsup</text>
+<text x="805" y="600" text-anchor="middle" font-size="10" fill="#6c757d">esbuild does the bundling</text>
+<rect x="700" y="660" width="210" height="52" rx="7" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.2" />
+<text x="805" y="682" text-anchor="middle" font-size="15" font-weight="600" fill="#212529">unbuild</text>
+<text x="805" y="700" text-anchor="middle" font-size="10" fill="#6c757d">rollup + mkdist</text>
+<text x="50" y="902" font-size="11" fill="#868e96">Solid = current runtime path; dashed = partial use (.d.ts) or historical path (vite 7 and earlier).</text>
+<text x="50" y="920" font-size="11" fill="#868e96">Thin wrappers are not separate boxes: the rspack / farm / parcel CLIs only read config and drive their own core.</text>
+</svg>
