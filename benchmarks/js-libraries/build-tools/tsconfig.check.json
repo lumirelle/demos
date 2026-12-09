@@ -1,0 +1,6 @@
+{
+  // Type-check workload only. The bundlers never read this file, and the
+  // generated node-types fixture is not meant to be bundled.
+  "extends": "./tsconfig.json",
+  "include": ["src/types/**/*"]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "build-tools",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "packageManager": "nub@0.9.6",
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.9.6",
+      "onFail": "ignore"
+    }
+  },
+  "workspaces": {
+    "packages": [],
+    "catalogs": {
+      "build": {
+        "tsdown": "^0.23.7",
+        "unbuild": "^3.6.1"
+      },
+      "types": {
+        "@types/node": "^26.6.6",
+        "tsrs": "^7.1.0-beta.tsrs3",
+        "typescript": "^7.0.2"
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "catalog:types",
+    "tsdown": "catalog:build",
+    "tsrs": "catalog:types",
+    "typescript": "catalog:types",
+    "unbuild": "catalog:build"
+  },
+  "overrides": {
+    "typescript": "catalog:types"
+  }
+}
