@@ -19,7 +19,7 @@ interface Tool {
   /** Executable name, resolved from the owning workspace's `node_modules/.bin`. */
   name: string
   args: string[]
-  /** Workspace folder under `bundlers/` that owns the executable. Omit for mise-provided binaries. */
+  /** Workspace folder under `bundlers/` that owns the executable. Omit for root-level tools. */
   workspace?: string
   /** Primary file the tool writes, relative to the project root. */
   output?: string
@@ -34,18 +34,10 @@ interface Group {
 }
 
 /**
- * Tools are grouped by what they actually do; the workloads are not comparable across
- * groups.
+ * Tools are grouped by what they actually do.
  *
- * Labels follow `tool [underlying bundler] (transpiler)`, and a bracket or parenthesis
- * is dropped when that slot is the tool itself. So `rolldown (oxc)` says rolldown is
- * its own bundler but borrows oxc to strip types, while `tsdown [rolldown] (oxc)` says
- * tsdown is a wrapper around rolldown's oxc. Two rows can share a tool and differ only
- * in the parenthesis: `webpack (swc)` and `webpack (esbuild)`.
- *
- * TypeScript never appears bare: the slot reads `typescript6` or `typescript7`, because
- * this repo carries both the classic JS compiler and the Go-native v7 build and the
- * rows use different ones.
+ * The label of each tool follows `tool [underlying bundler] (transpiler)`, and a bracket or parenthesis
+ * is dropped when that slot is the tool itself. 
  */
 const groups: Group[] = [
   {
@@ -62,10 +54,6 @@ const groups: Group[] = [
       + '`ts.transpileModule` from `@typescript/typescript6`.',
     note: [
       '[!Note]',
-      '`bun` is launched straight from the mise-installed binary, while the npm tools start',
-      'through their `node_modules/.bin` shim, which may cost an extra process launch;',
-      'read the top of the table with that in mind.',
-      '',
       '`farm`\'s Rust compiler does the bundling, but its CLI is a Node process: loading',
       '`@farmfe/core` alone costs roughly 150 ms, and CLI startup is still about half',
       'of its row. Farm is also pinned to one output resource with',
@@ -73,8 +61,6 @@ const groups: Group[] = [
       'this fixture into several chunks.',
     ],
     tools: [
-      // Three webpack rows, one per transpiler. `ts-loader` needs a TS 6 API package
-      // because `typescript@7.0.2` no longer exports one; see bundlers/webpack/webpack.config.js.
       {
         label: 'webpack (typescript6)',
         name: 'webpack',
@@ -110,9 +96,6 @@ const groups: Group[] = [
         args: [
           'build',
           fixture.entry,
-          // The `node` target in package.json marks builtins external and pins the
-          // output to one ESM file. `--cache-dir` only relocates Parcel's LMDB files
-          // into the workspace; caching itself stays on, at Parcel's default.
           '--target',
           'node',
           '--cache-dir',
@@ -149,9 +132,9 @@ const groups: Group[] = [
         output: 'dist/farm/index.js',
       },
       {
-        // `bun build` is Bun's own bundler; the binary comes from mise, not a workspace.
         label: 'bun',
         name: 'bun',
+        workspace: 'bun',
         args: ['build', fixture.entry, '--outdir', 'dist/bun', '--format=esm', '--target=node'],
         output: 'dist/bun/index.js',
       },
@@ -163,8 +146,6 @@ const groups: Group[] = [
         output: 'dist/rollup/swc.js',
       },
       {
-        // tsc as a plain transpiler: `ts.transpileModule`, no Program, no type check.
-        // `@typescript/typescript6`, the same compiler the `typescript6` webpack row uses.
         label: 'rollup (typescript6)',
         name: 'rollup',
         workspace: 'rollup',
@@ -243,7 +224,6 @@ function runBenchmark(): Measurement[] {
   const binDir = path.join(projectRoot, 'node_modules', '.bin')
 
   try {
-    // One hyperfine invocation per group, so the live terminal output stays grouped too.
     return groups.flatMap((group) => {
       const jsonFile = path.join(workDir, `${group.name.toLowerCase()}.json`)
       const args = ['--warmup', String(warmup), '--runs', String(runs), '--export-json', jsonFile]
@@ -315,9 +295,8 @@ function executable(tool: Tool): string {
 
 /**
  * Finds the program hyperfine should spawn. Workspace tools resolve from that
- * workspace's own `node_modules/.bin`; mise-provided tools (e.g. `bun`) resolve
- * from `PATH`. The concrete file is probed rather than assumed because Windows
- * shims carry a suffix (`rollup.cmd`) while native binaries do not (`bun.exe`).
+ * workspace's own `node_modules/.bin`; tools without a workspace (the `tsc` and
+ * `tsrs` rows) resolve from the root `node_modules/.bin`, then `PATH`.
  */
 function resolveShim(tool: Tool): string {
   if (tool.workspace) {
@@ -426,8 +405,8 @@ const markdown: string[] = [
   `Bundler fixture: ${fixture.copies} generated copies of \`src/index.ts\` (${(fixture.sourceBytes / 1024 ** 2).toFixed(1)} MiB), regenerated before this run.`,
   '',
   'Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, '
-    + 'while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. '
-    + 'Each group is compared against its own fastest tool; timings across groups use different inputs and are not comparable.',
+  + 'while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. '
+  + 'Each group is compared against its own fastest tool; timings across groups use different inputs and are not comparable.',
 ]
 
 for (const { group, measurements: groupMeasurements } of grouped) {
@@ -468,7 +447,7 @@ for (const { group, measurements: groupMeasurements } of grouped) {
 
     markdown.push(
       `| \`${measurement.tool.label}\` | ${mean} | ${comparison.relative} | ${comparison.factor} |`
-        + (withArtifacts ? ` ${cells.join(' | ')} |` : ''),
+      + (withArtifacts ? ` ${cells.join(' | ')} |` : ''),
     )
   }
 }
@@ -479,7 +458,7 @@ if (failed.length > 0) {
   markdown.push(
     '',
     '> Some commands exited non-zero; their timings only measure the failure path: '
-      + failed.map((measurement) => `\`${measurement.tool.label}\``).join(', ') + '.',
+    + failed.map((measurement) => `\`${measurement.tool.label}\``).join(', ') + '.',
   )
 }
 

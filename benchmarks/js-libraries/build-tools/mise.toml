@@ -4,7 +4,6 @@
 node = "latest"
 nub = "latest"
 hyperfine = "latest"
-bun = "latest"
 
 [env]
 '_'.path = ['{{config_root}}/node_modules/.bin']

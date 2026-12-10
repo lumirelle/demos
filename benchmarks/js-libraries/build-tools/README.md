@@ -3,7 +3,7 @@
 Compare the default behavior of JavaScript (TypeScript) build tools (bundlers and checkers) with
 [hyperfine](https://github.com/sharkdp/hyperfine) on a generated multi-module fixture.
 
-View results in [here](results.md).
+View results in [results.1.md](results.1.md) & [results.2.md](results.2.md).
 
 ## Layout
 
