@@ -2,7 +2,11 @@
 
 [tools]
 "http:elvsh" = { version = "0.21.0", url = "https://dl.elv.sh/windows-amd64/elvish-v0.21.0.zip" }
+hyperfine = "latest"
 nushell = "latest"
 "pypi:xonsh" = "latest"
 python = "latest"
 uv = "latest"
+
+[tasks.benchmark]
+run = "hyperfine --warmup 3 --runs 5 --shell=none \"nu -n -c exit\" \"elvish -norc -c exit\" \"xonsh --no-rc -c pass\" --export-markdown results.md"
