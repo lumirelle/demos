@@ -5,7 +5,7 @@ export default {
   // rspack's default mode, so its optimizations (tree shaking, minification) stay on.
   mode: 'production',
   target: 'node',
-  entry: { index: './src/fixture/index.ts' },
+  entry: { index: './src/index.ts' },
   output: {
     path: 'dist/rspack',
     filename: 'index.js',

@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fixtureCopies, generateFixture } from './generate-fixture.ts'
 
-/** Regenerated before every run so the fixture can never drift from `src/index.ts`. */
+/** Regenerated before every run so the fixture can never drift from `fixtures/index.ts`. */
 const fixture = generateFixture()
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -42,7 +42,7 @@ interface Group {
 const groups: Group[] = [
   {
     name: 'Bundler',
-    summary: `Bundles \`${fixture.entry}\` (${fixtureCopies} generated copies of \`src/index.ts\`) with each bundler's own configuration under \`bundlers/<bundler>/\` `
+    summary: `Bundles \`${fixture.entry}\` (${fixtureCopies} generated copies of \`fixtures/index.ts\`) with each bundler's own configuration under \`bundlers/<bundler>/\` `
       + '(or with command-line flags for `esbuild`, `parcel` and `bun`). Only the output shape is pinned: one entry, '
       + 'one ESM file, Node target, no declaration files. The duplicate copies keep every export alive so no bundler can '
       + 'win by tree-shaking harder, and they push the fixture to ~1.5 MiB, which keeps CLI startup from dominating the '
@@ -184,9 +184,11 @@ const groups: Group[] = [
   },
   {
     name: 'Check',
-    summary: 'Type-checks the type-heavy `src/types/` fixture (`tsconfig.check.json`) without emitting files. '
-      + 'These tools only report diagnostics; they never produce a bundle. Both rows follow the TypeScript 7 '
-      + 'line: `tsc` is the Go-native v7 compiler, `tsrs` a Rust port of it.',
+    summary: 'Type-checks the generated `src/types.ts` (`tsconfig.check.json`) without emitting files. '
+      + `The workload inlines the \`fixtures/types.ts\` declarations and instantiates \`handle\` ${fixture.check.calls} times `
+      + 'with distinct literal arguments, so the row measures inference and conditional-type instantiation '
+      + 'rather than process startup. These tools only report diagnostics; they never produce a bundle. '
+      + 'Both rows follow the TypeScript 7 line: `tsc` is the Go-native v7 compiler, `tsrs` a Rust port of it.',
     tools: [
       { label: 'tsc (typescript7)', name: 'tsc', args: ['--noEmit', '-p', 'tsconfig.check.json'] },
       { label: 'tsrs (typescript7)', name: 'tsrs', args: ['--noEmit', '--fast', '-p', 'tsconfig.check.json'] },
@@ -402,7 +404,9 @@ const markdown: string[] = [
   '',
   hostLine(),
   '',
-  `Bundler fixture: ${fixture.copies} generated copies of \`src/index.ts\` (${(fixture.sourceBytes / 1024 ** 2).toFixed(1)} MiB), regenerated before this run.`,
+  `Bundler fixture: ${fixture.copies} generated copies of \`fixtures/index.ts\` (${(fixture.sourceBytes / 1024 ** 2).toFixed(1)} MiB), regenerated before this run.`,
+  '',
+  `Check fixture: \`${fixture.check.entry}\` with the \`fixtures/types.ts\` declarations inlined plus ${fixture.check.calls} generated generic calls (${(fixture.check.bytes / 1024 ** 2).toFixed(2)} MiB), regenerated before this run.`,
   '',
   'Tools are reported in two groups because they do different jobs: the **Bundler** group bundles application code, '
   + 'while the **Check** group only type-checks a separate, type-heavy fixture and emits nothing. '

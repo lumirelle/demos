@@ -1,6 +1,7 @@
 {
-  // `ts-loader` config for the webpack rows. `include` is deliberately narrowed to
-  // the single bundle entry: the root tsconfig also matches `src/types/`.
+  // `ts-loader` config for the webpack.
   "extends": "../../tsconfig.json",
-  "include": ["../../src/index.ts"]
+  "include": [
+    "../../src/index.ts"
+  ]
 }

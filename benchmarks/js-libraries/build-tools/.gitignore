@@ -1,6 +1,6 @@
 dist
 node_modules
-src/fixture
+src
 .parcel-cache
 .env*
 !.env.example

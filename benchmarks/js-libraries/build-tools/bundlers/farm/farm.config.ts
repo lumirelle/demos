@@ -2,7 +2,7 @@ import { defineConfig } from '@farmfe/core'
 
 export default defineConfig({
   compilation: {
-    input: { index: './src/fixture/index.ts' },
+    input: { index: './src/index.ts' },
     output: {
       path: 'dist/farm',
       entryFilename: '[entryName].js',

@@ -9,11 +9,11 @@ hyperfine = "latest"
 '_'.path = ['{{config_root}}/node_modules/.bin']
 
 [tasks.fixture]
-description = 'Regenerate the multi-module bundler fixture from src/index.ts.'
+description = 'Regenerate src/ from the templates under fixtures/.'
 run = 'nub scripts/generate-fixture.ts'
 
 [tasks.benchmark]
-description = 'Regenerate the fixture, benchmark the build and check tools, then rewrite results.md.'
+description = 'Regenerate src/, benchmark the build and check tools, then rewrite results.md.'
 run = 'nub scripts/benchmark.ts'
 
 [tasks.diagram]

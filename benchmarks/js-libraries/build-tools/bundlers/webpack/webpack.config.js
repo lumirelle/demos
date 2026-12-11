@@ -49,7 +49,7 @@ export default (env = {}) => {
     // on, so the row measures webpack as it behaves when nothing is tuned.
     mode: 'production',
     target: 'node',
-    entry: './src/fixture/index.ts',
+    entry: './src/index.ts',
     output: {
       path: path.resolve('dist/webpack', variant),
       filename: 'index.js',
