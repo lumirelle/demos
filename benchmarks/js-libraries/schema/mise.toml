@@ -1,0 +1,28 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+node = "latest"
+nub = "latest"
+
+[env]
+'_'.path = ['{{config_root}}/node_modules/.bin']
+
+[tasks.build]
+description = 'Build the unminified speed bundles under dist/bench/.'
+run = 'nub scripts/build.ts'
+
+[tasks.benchmark]
+description = 'Build and benchmark validation speed, then print the measurements.'
+run = 'nub scripts/benchmark.ts'
+
+[tasks.size]
+description = 'Build and measure the runtime payload of every schema and API.'
+run = 'nub scripts/size.ts'
+
+[tasks.report]
+description = 'Run the speed and payload benchmarks and rewrite results.md.'
+run = 'nub scripts/report.ts'
+
+[tasks.check]
+description = 'Type-check schemas, payloads and scripts.'
+run = 'tsc --noEmit'
