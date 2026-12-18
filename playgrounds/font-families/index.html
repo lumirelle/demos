@@ -13,7 +13,7 @@
   header, .row, #choices, #views { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem }
   header, .row { justify-content: space-between }
   header { border-top: 3px solid; padding: 1.5rem 0 }
-  h1 { margin: 0; font: 400 clamp(2.6rem, 5vw, 5rem)/1.1 "Source Serif 4", serif; letter-spacing: -.055em }
+  h1 { margin: 0; font: 400 clamp(2.6rem, 5vw, 5rem)/1.1 system-ui, sans-serif; letter-spacing: -.055em }
   small, output { font: .8rem/1.5 "IBM Plex Mono", monospace; color: #62665d }
   header small, .label { color: var(--accent); text-transform: uppercase; letter-spacing: .1em }
   button, label { font: inherit; cursor: pointer; padding: .55rem .85rem }
@@ -41,8 +41,8 @@
   .window .row { border-top: 1px solid #ddd; padding: .85rem 0 }
   .switch { background: #2663c5; padding: 3px; width: 2rem; border-radius: 1rem }
   .switch::after { content: ""; display: block; margin-left: auto; background: white; width: .9rem; height: .9rem; border-radius: 50% }
-  h3 { font: 400 2.4rem/1.1 var(--serif); margin: 1rem 0; text-wrap: balance }
-  article p { max-width: 60ch; font-size: 1.1rem; line-height: 1.65 }
+  h3 { font: 400 2.4rem/1.1 var(--sans); margin: 1rem 0; text-wrap: balance }
+  article p { max-width: 60ch; font: 1.1rem/1.65 var(--serif) }
   pre, code { font: .9rem/1.8 var(--mono); white-space: pre-wrap }
   article pre, code { background: #f2f0e8; padding: .2em }
   article pre { padding: 1rem }
@@ -58,7 +58,7 @@
 </style>
 <header>
   <h1>Font Families</h1>
-  <small>Type Lab / English Edition</small>
+  <small>Type Lab / English Edition · <a href="README.md">Windows Font Builder</a></small>
 </header>
 <div class="row">
   <div id="choices" role="group" aria-label="Choose two to five families"></div>
@@ -117,7 +117,7 @@
   const modes = [
     ["Specimens", "Sans / Serif / Mono"],
     ["OS UI", "Sans"],
-    ["Blog", "Serif titles / Sans body / Mono code"],
+    ["Blog", "Sans titles / Serif body / Mono code"],
     ["Editor", "Sans UI / Mono code"],
   ];
   const choices = document.querySelector("#choices");

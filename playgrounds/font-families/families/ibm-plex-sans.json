@@ -1,0 +1,5 @@
+{
+  "url": "https://raw.githubusercontent.com/IBM/plex/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages/plex-sans-variable/fonts/complete/ttf/IBM%20Plex%20Sans%20Var-Roman.ttf",
+  "sha256": "9f48cc6cb70120b9951d554c60efa51d77c93baf792761fe2e46d9d7fd2c73cc",
+  "weights": [300, 350, 400, 600, 700, 700]
+}
