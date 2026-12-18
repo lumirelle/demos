@@ -37,8 +37,8 @@ catalogs:
       version: 8.5.3
   types:
     '@types/node':
-      specifier: ^26.6.11
-      version: 26.6.11
+      specifier: ^22.20.8
+      version: 22.20.8
     typescript:
       specifier: npm:typescript-native-bridge@^6.0.3-bridge.22.tsgo.7.0.2
       version: 6.0.3-bridge.22.tsgo.7.0.2
@@ -81,7 +81,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: catalog:types
-        version: 26.6.11
+        version: 22.20.8
       '@types/react':
         specifier: catalog:react
         version: 19.3.3
@@ -90,13 +90,13 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: catalog:build
-        version: 6.3.1(vite@8.4.1(@types/node@26.6.11))
+        version: 6.3.1(vite@8.4.1(@types/node@22.20.8))
       typescript:
         specifier: catalog:types
         version: 6.0.3-bridge.22.tsgo.7.0.2
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.1(@types/node@22.20.8)
 
   vue:
     dependencies:
@@ -111,20 +111,20 @@ importers:
         version: 3.5.47(typescript@6.0.3)
       vue-router:
         specifier: catalog:vue
-        version: 5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3))
+        version: 5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@types/node':
         specifier: catalog:types
-        version: 26.6.11
+        version: 22.20.8
       '@vitejs/plugin-vue':
         specifier: catalog:build
-        version: 6.1.1(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3))
+        version: 6.1.1(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3))
       typescript:
         specifier: catalog:types
         version: 6.0.3-bridge.22.tsgo.7.0.2
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@26.6.11)
+        version: 8.4.1(@types/node@22.20.8)
       vue-tsc:
         specifier: catalog:vue
         version: 3.4.0(typescript@6.0.3)
@@ -294,8 +294,8 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -725,8 +725,8 @@ packages:
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
-  undici-types@8.9.0:
-    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
   unplugin-utils@0.3.2:
     resolution: {integrity: sha512-xVToRh2CTmLk2HnEG7ac4rl1MJTT3RFkpS8B++/SnB0kXvuaavD+n3m/vrzyWQOdJNSZQACnbz01pnppbwV5BA==}
@@ -970,9 +970,9 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/node@26.6.11':
+  '@types/node@22.20.8':
     dependencies:
-      undici-types: 8.9.0
+      undici-types: 6.21.0
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
@@ -1003,15 +1003,15 @@ snapshots:
   '@typescript-native-bridge/win32-x64@6.0.3-bridge.22.tsgo.7.0.2':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@22.20.8))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.1(@types/node@22.20.8)
 
-  '@vitejs/plugin-vue@6.1.1(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3))':
+  '@vitejs/plugin-vue@6.1.1(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.1(@types/node@22.20.8)
       vue: 3.5.47(typescript@6.0.3)
 
   '@volar/language-core@2.4.32':
@@ -1038,7 +1038,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@vue-macros/common@3.1.4(@types/node@26.6.11)(vue@3.5.47(typescript@6.0.3))':
+  '@vue-macros/common@3.1.4(@types/node@22.20.8)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-sfc': 3.5.47
       ast-kit: 2.2.0
@@ -1046,8 +1046,8 @@ snapshots:
       magic-string-ast: 1.0.3
       unplugin-utils: 0.3.2
     optionalDependencies:
-      '@vitejs/plugin-vue': 6.1.1(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3))
-      vite: 8.4.1(@types/node@26.6.11)
+      '@vitejs/plugin-vue': 6.1.1(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3))
+      vite: 8.4.1(@types/node@22.20.8)
       vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
       - '@vitejs/devtools'
@@ -1094,9 +1094,9 @@ snapshots:
       '@vue/compiler-dom': 3.5.47
       '@vue/shared': 3.5.47
 
-  '@vue/devtools-api@8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11))':
+  '@vue/devtools-api@8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.8))':
     dependencies:
-      '@vue/devtools-kit': 8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11))
+      '@vue/devtools-kit': 8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.8))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@pinia/colada'
@@ -1119,7 +1119,7 @@ snapshots:
       - webpack
       - yaml
 
-  '@vue/devtools-kit@8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11))':
+  '@vue/devtools-kit@8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.8))':
     dependencies:
       '@vue/devtools-shared': 8.2.1
       birpc: 2.9.0
@@ -1127,7 +1127,7 @@ snapshots:
       perfect-debounce: 2.1.0
     optionalDependencies:
       vue: 3.5.47(typescript@6.0.3)
-      vue-router: 5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3))
+      vue-router: 5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@pinia/colada'
@@ -1444,14 +1444,14 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  undici-types@8.9.0: {}
+  undici-types@6.21.0: {}
 
   unplugin-utils@0.3.2:
     dependencies:
       pathe: 2.0.3
       picomatch: 4.0.7
 
-  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)):
+  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@22.20.8)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -1459,9 +1459,9 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.3.4
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.1(@types/node@22.20.8)
 
-  vite@8.4.1(@types/node@26.6.11):
+  vite@8.4.1(@types/node@22.20.8):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1469,7 +1469,7 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 22.20.8
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
@@ -1486,10 +1486,10 @@ snapshots:
 
   vscode-uri@3.2.0: {}
 
-  vue-router@5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))(vue@3.5.47(typescript@6.0.3)):
+  vue-router@5.6.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(vite@8.4.1(@types/node@22.20.8))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
-      '@vue-macros/common': 3.1.4(@types/node@26.6.11)(vue@3.5.47(typescript@6.0.3))
-      '@vue/devtools-api': 8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11))
+      '@vue-macros/common': 3.1.4(@types/node@22.20.8)(vue@3.5.47(typescript@6.0.3))
+      '@vue/devtools-api': 8.2.1(@vue/compiler-sfc@3.5.47)(rolldown@1.3.4)(typescript@6.0.3)(vite@8.4.1(@types/node@22.20.8))
       ast-walker-scope: 0.10.0
       chokidar: 6.0.0
       confbox: 0.3.2
@@ -1502,12 +1502,12 @@ snapshots:
       picomatch: 4.0.7
       scule: 1.3.0
       tinyglobby: 0.2.17
-      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))
+      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@22.20.8))
       unplugin-utils: 0.3.2
       vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.47
-      vite: 8.4.1(@types/node@26.6.11)
+      vite: 8.4.1(@types/node@22.20.8)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'

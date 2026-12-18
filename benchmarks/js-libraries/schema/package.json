@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@ark/aot": "^3.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^22.20.8",
     "arktype": "^3.0.6",
     "esbuild": "^0.28.2",
     "mitata": "^1.0.34",

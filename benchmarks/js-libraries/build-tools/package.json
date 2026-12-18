@@ -40,7 +40,7 @@
         "webpack-cli": "^7.3.3"
       },
       "types": {
-        "@types/node": "^26.6.6",
+        "@types/node": "^22.20.8",
         "tsrs": "^7.1.0-beta.tsrs3",
         "typescript": "^7.0.2"
       }
