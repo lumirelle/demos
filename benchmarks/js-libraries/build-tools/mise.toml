@@ -19,3 +19,7 @@ run = 'nub scripts/benchmark.ts'
 [tasks.diagram]
 description = 'Regenerate diagram.svg from scripts/diagram.mjs.'
 run = 'node scripts/diagram.mjs'
+
+[tasks.check]
+description = 'Type-check fixtures and scripts.'
+run = 'tsrs --noEmit'

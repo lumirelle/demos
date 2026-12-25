@@ -25,4 +25,4 @@ run = 'nub scripts/report.ts'
 
 [tasks.check]
 description = 'Type-check schemas, payloads and scripts.'
-run = 'tsc --noEmit'
+run = 'tsrs --noEmit'

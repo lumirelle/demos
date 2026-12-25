@@ -41,12 +41,13 @@
       },
       "types": {
         "@types/node": "^22.20.8",
-        "tsrs": "^7.1.0-beta.tsrs3",
-        "typescript": "^7.0.2"
+        "tsrs": "^7.1.0",
+        "typescript": "^7.1.2"
       }
     }
   },
   "devDependencies": {
+    "@lumirelle/code-style": "^0.2.0-beta.9",
     "@types/node": "catalog:types",
     "tsrs": "catalog:types",
     "typescript": "catalog:types"
