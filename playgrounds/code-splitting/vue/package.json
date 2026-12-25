@@ -12,8 +12,8 @@
   "devDependencies": {
     "@types/node": "catalog:types",
     "@vitejs/plugin-vue": "catalog:build",
+    "tsrs": "catalog:types",
     "typescript": "catalog:types",
-    "vite": "catalog:build",
-    "vue-tsc": "catalog:vue"
+    "vite": "catalog:build"
   }
 }

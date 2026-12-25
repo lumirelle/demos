@@ -17,7 +17,7 @@ run = 'vite build --config vite.code-splitting.config.ts'
 
 [tasks.check]
 description = 'Type-check the app.'
-run = 'tsc --noEmit'
+run = 'tsrs --noEmit'
 
 [tasks.start]
 description = 'Preview the production build.'

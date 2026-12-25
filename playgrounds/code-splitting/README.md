@@ -100,6 +100,6 @@ The code-splitting previews use `4273` for Vue and `4274` for React.
 
 ## Notes
 
-TypeScript is installed through [`typescript-native-bridge`](https://github.com/johnsoncodehk/typescript-native-bridge):
-it exposes the TypeScript 6 JavaScript API while running the type checker on the native
-`tsgo` (TypeScript 7) engine. This keeps `vue-tsc` working and uses the native checker.
+Both apps are type-checked with [`tsrs`](https://github.com/oxc-project/tsrs) against TypeScript 7.
+The Vue app inherits the `@lumirelle/code-style/vue` content mapper, so `tsrs` checks `.vue` files
+without `vue-tsc`.

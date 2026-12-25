@@ -1,5 +1,5 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": ["../tsconfig.json", "@lumirelle/code-style/vue"],
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "preserve"
