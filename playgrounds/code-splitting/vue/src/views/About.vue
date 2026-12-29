@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { kebabCase, sum } from 'es-toolkit'
-import echarts from '../modules/echarts'
-import { message } from '../modules/message'
+import echarts from '../modules/echarts.ts'
+import { message } from '../modules/message.ts'
 
 const kebab = kebabCase('Hello World')
 const total = sum([1, 2, 3])

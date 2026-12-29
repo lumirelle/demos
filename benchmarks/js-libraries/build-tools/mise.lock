@@ -2,6 +2,69 @@
 
 lockfile_version = 4
 
+[[tools.aube]]
+version = "2.14.0"
+backend = "packslip:github.com/aubepkg/aube"
+specifiers = ["latest"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
+
+[tools.aube."platforms.linux-arm64"]
+checksum = "sha256:6ef188a60777db111db41b413ffb49cd97eec8bc5aaba3e5f58398f84426f98f"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-aarch64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-arm64-musl"]
+checksum = "sha256:23c6b33847349e4c03255e03178ce37abe287478901e05ec3c44a71692451631"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-aarch64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64"]
+checksum = "sha256:a787d6052d1c3aed92a53de2052c37dbd9c69bb5e6f0bb30c797be27377ec0b3"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64-baseline"]
+checksum = "sha256:a787d6052d1c3aed92a53de2052c37dbd9c69bb5e6f0bb30c797be27377ec0b3"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-unknown-linux-gnu.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64-musl"]
+checksum = "sha256:036ffe7ff16ef7d77deb4feeb5f19912522bec69154c0efb9ee59805481b7a9f"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:036ffe7ff16ef7d77deb4feeb5f19912522bec69154c0efb9ee59805481b7a9f"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-unknown-linux-musl.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.macos-arm64"]
+checksum = "sha256:de5c24d235369f2f1df8a292e1091c8f52730544a0e7475101140aa72ef5227e"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-aarch64-apple-darwin.tar.gz"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.windows-x64"]
+checksum = "sha256:f1c36d7472641ed713f757c5eff031b5995bc28aa4e81f7be82dc4bed6b04785"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-pc-windows-msvc.zip"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
+[tools.aube."platforms.windows-x64-baseline"]
+checksum = "sha256:f1c36d7472641ed713f757c5eff031b5995bc28aa4e81f7be82dc4bed6b04785"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-pc-windows-msvc.zip"
+signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
+repository_ids = { repository = "1214542327" }
+
 [[tools.hyperfine]]
 version = "2.0.0"
 backend = "aqua:sharkdp/hyperfine"
@@ -120,74 +183,3 @@ url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 [tools.node."platforms.windows-x64-baseline"]
 checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
-
-[[tools.nub]]
-version = "0.11.4"
-backend = "github:nubjs/nub"
-specifiers = ["latest"]
-
-[tools.nub."platforms.linux-arm64"]
-checksum = "sha256:12e61998e62a8b3594478daa6c0de791bf4027d8dda9400558a612834533bf4c"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379671"
-provenance = "github-attestations"
-
-[tools.nub."platforms.linux-arm64-musl"]
-checksum = "sha256:d91a78080a4694a0d5aae4e478e8ae18949a1866b781080ca46aa7d37495f50c"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379807"
-provenance = "github-attestations"
-
-[tools.nub."platforms.linux-x64"]
-checksum = "sha256:7a19953c7631db702fc18cadd36678a1aa426f192e8a4e5a5a03777f65faf373"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379338"
-provenance = "github-attestations"
-
-[tools.nub."platforms.linux-x64-baseline"]
-checksum = "sha256:7a19953c7631db702fc18cadd36678a1aa426f192e8a4e5a5a03777f65faf373"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379338"
-provenance = "github-attestations"
-
-[tools.nub."platforms.linux-x64-musl"]
-checksum = "sha256:3dc270e9917e310b4f74898910ac592fcd0b876d009917ebe1e805ed681c46dc"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379499"
-provenance = "github-attestations"
-
-[tools.nub."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:3dc270e9917e310b4f74898910ac592fcd0b876d009917ebe1e805ed681c46dc"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379499"
-provenance = "github-attestations"
-
-[tools.nub."platforms.macos-arm64"]
-checksum = "sha256:759c110a620583c6146ab4e04debabe0c9bde44a2e0a510a834389465f71a1e6"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379111"
-provenance = "github-attestations"
-
-[tools.nub."platforms.macos-x64"]
-checksum = "sha256:1411126dd11f31ac506015d11f030355c93b03923a90ebc978b08a5bc581945e"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379219"
-provenance = "github-attestations"
-
-[tools.nub."platforms.macos-x64-baseline"]
-checksum = "sha256:1411126dd11f31ac506015d11f030355c93b03923a90ebc978b08a5bc581945e"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379219"
-provenance = "github-attestations"
-
-[tools.nub."platforms.windows-x64"]
-checksum = "sha256:16aa0667bc9df269487b68a783222845d953e0ced7cb016c239565ede2a5e4a2"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-win32-x64.zip"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379952"
-provenance = "github-attestations"
-
-[tools.nub."platforms.windows-x64-baseline"]
-checksum = "sha256:16aa0667bc9df269487b68a783222845d953e0ced7cb016c239565ede2a5e4a2"
-url = "https://github.com/nubjs/nub/releases/download/v0.11.4/nub-win32-x64.zip"
-url_api = "https://api.github.com/repos/nubjs/nub/releases/assets/837379952"
-provenance = "github-attestations"

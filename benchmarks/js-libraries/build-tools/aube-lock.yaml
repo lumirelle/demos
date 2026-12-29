@@ -53,7 +53,7 @@ catalogs:
       version: 9.6.2
     tsdown:
       specifier: ^0.23.7
-      version: 0.23.12
+      version: 0.23.13
     tsup:
       specifier: ^9.0.0
       version: 9.0.0
@@ -65,10 +65,10 @@ catalogs:
       version: 8.4.6
     webpack:
       specifier: ^5.113.0
-      version: 5.114.3
+      version: 5.114.4
     webpack-cli:
       specifier: ^7.3.3
-      version: 7.3.3
+      version: 7.3.4
   types:
     '@types/node':
       specifier: ^22.20.8
@@ -86,7 +86,7 @@ importers:
     devDependencies:
       '@lumirelle/code-style':
         specifier: ^0.2.0-beta.9
-        version: 0.2.0-beta.9(oxfmt@0.84.0)(oxlint@1.99.0)(typescript@7.1.2)
+        version: 0.2.0-beta.10(oxfmt@0.84.0)(oxlint@1.99.0)(typescript@7.1.2)
       '@types/node':
         specifier: catalog:types
         version: 22.20.8
@@ -164,7 +164,7 @@ importers:
     devDependencies:
       tsdown:
         specifier: catalog:build
-        version: 0.23.12(tsrs@7.1.0)(typescript@7.1.2)
+        version: 0.23.13(tsrs@7.1.0)(typescript@7.1.2)
 
   bundlers/tsup:
     devDependencies:
@@ -200,19 +200,19 @@ importers:
         version: 0.28.2
       esbuild-loader:
         specifier: catalog:build
-        version: 4.5.0(webpack@5.114.3)
+        version: 4.5.0(webpack@5.114.4)
       swc-loader:
         specifier: catalog:build
-        version: 0.2.7(@swc/core@1.16.32(@swc/helpers@0.5.17))(webpack@5.114.3)
+        version: 0.2.7(@swc/core@1.16.32(@swc/helpers@0.5.17))(webpack@5.114.4)
       ts-loader:
         specifier: catalog:build
-        version: 9.6.2(loader-utils@2.0.4)(typescript@7.1.2)(webpack@5.114.3)
+        version: 9.6.2(loader-utils@2.0.4)(typescript@7.1.2)(webpack@5.114.4)
       webpack:
         specifier: catalog:build
-        version: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+        version: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
       webpack-cli:
         specifier: catalog:build
-        version: 7.3.3(json5@2.2.3)(webpack@5.114.3)
+        version: 7.3.4(json5@2.2.3)(webpack@5.114.4)
 
 packages:
 
@@ -903,8 +903,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lumirelle/code-style@0.2.0-beta.9':
-    resolution: {integrity: sha512-uEEk9iUEmto7XzQPJ2u+mCdVKKKP2EHjpchOB7mzyvtlP4Yr9ax5HfhKcjTEEZuAy+NttWnpoxFaDMUCe+m3Wg==}
+  '@lumirelle/code-style@0.2.0-beta.10':
+    resolution: {integrity: sha512-Jsy5IODx8nYqUK0/YtQKsG274c9j4/MtsFjOfRZAMXxYKKBqd7bDbs4PnO3H4zayy/K4d39RkqL68pNCjJOeWg==}
     engines: {bun: '>1', node: ^22 || ^24 || >=26}
     peerDependencies:
       oxfmt: '>=0.64.0'
@@ -2419,8 +2419,8 @@ packages:
   '@vue/compiler-dom@3.5.48':
     resolution: {integrity: sha512-KDOIgoJuUh6kyFpNLG7My2dqSZqlPetdjT7sFXa5WjVgWK07DlBDK17gqhb7uct/OEaxDJ9+CbQKVFbmDZiGEQ==}
 
-  '@vue/content-mapper@4.0.0-alpha.19':
-    resolution: {integrity: sha512-f1DYRRCIi38Ic+CVPWrij+a4FnMoaB5xZPFtykCgUn5LNHeLfbxymmJV7V4SrYZLm1/FqLBZzF/WWMzV3TKBEQ==}
+  '@vue/content-mapper@4.0.0-alpha.20':
+    resolution: {integrity: sha512-4xpiqCAHkCPX7LzaRi84mjXBNbh2GNepSrsE2eatdbwhZp5D6iLGVRt/DwEjD+UnlYGUOwiRCl/oNcAJGKiR8Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       typescript: '*'
@@ -2525,13 +2525,13 @@ packages:
       ajv:
         optional: true
 
-  ajv-keywords@5.1.0:
-    resolution: {integrity: sha512-YCS/JNFAUyr5vAuhk1DWm1CBxRHW9LbJ2ozWeemrIqpbsqKjHVxYPyi5GC0rjZIT5JxJ3virVTS8wk4i/Z+krw==}
+  ajv-keywords@5.2.0:
+    resolution: {integrity: sha512-dfljBsGviY8smyQhnwG2g+uvBUKffen07BOEnNG9LC4SbhmTphazg/7Yyrxc87Mm8OzwYWr8uRmJwUX2WgNp9Q==}
     peerDependencies:
       ajv: ^8.8.2
 
-  ajv@8.20.0:
-    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+  ajv@8.21.0:
+    resolution: {integrity: sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA==}
 
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
@@ -2821,8 +2821,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  electron-to-chromium@1.5.514:
-    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
+  electron-to-chromium@1.5.515:
+    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
 
   emojis-list@3.0.0:
     resolution: {integrity: sha512-/kyM18EfinwXZbno9FyUGeFh87KC8HRQBQGildHZbEuRyWFOmv1U10o9BBp8XVZDVNNuQKyIGIu5ZYAAXJ0V2Q==}
@@ -2912,8 +2912,8 @@ packages:
   exsolve@1.3.1:
     resolution: {integrity: sha512-txD0+e6e5uj8ZIKtTgH4wl1ZuNgENMTx/LYtdUDZHUj0juUDGBJHG4NGL3hwoNNj362VGP6gI5KjkVniSqkm5g==}
 
-  fast-deep-equal@3.1.3:
-    resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
+  fast-deep-equal@3.1.5:
+    resolution: {integrity: sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ==}
 
   fast-glob@3.3.3:
     resolution: {integrity: sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==}
@@ -3252,8 +3252,8 @@ packages:
   markdown-it-container@4.0.0:
     resolution: {integrity: sha512-HaNccxUH0l7BNGYbFbjmGpf5aLHAMTinqRZQAEQbMr2cdD3z91Q6kIo1oUn1CQndkT03jat6ckrdRYuwwqLlQw==}
 
-  markdown-it@15.2.1:
-    resolution: {integrity: sha512-PCYTS+RkUhupN3irJZ6xM2abuE0cBdG+Ppyxf+UTOd6t5m4zCS+iBcy2tkOSPmSxcpYRR7VvdIKP1HIf23GbrQ==}
+  markdown-it@15.2.2:
+    resolution: {integrity: sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==}
     hasBin: true
 
   mdn-data@2.0.28:
@@ -3289,8 +3289,8 @@ packages:
     resolution: {integrity: sha512-vqiC06CuhBTUdZH+RYl8sFrL096vA45Ok5ISO6sE/Mr1jRbGH4Csnhi8f3wKVl7x8mO4Au7Ir9D3Oyv1VYMFJw==}
     engines: {node: '>=12'}
 
-  minimizer-webpack-plugin@5.16.2:
-    resolution: {integrity: sha512-qmfj7mgZ5d70MBx5pzX9kFuOo2CKJl5Vsg+deZsVWtnAhNcxCEjhfVIDJlyNotDOcxFVdgaHjhAvjDG1/TuHSQ==}
+  minimizer-webpack-plugin@5.16.3:
+    resolution: {integrity: sha512-zNLr2mFgEdxh82a73iYXiTWcEPAJwUwDxcwVIjOchnVeqmD+MGaLTrdNfVAZp3+I5j0GGFMV0kGcZ5T5W3kk8A==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       '@minify-html/node': '*'
@@ -3417,8 +3417,8 @@ packages:
     resolution: {integrity: sha512-s+w+rBWnpTMwSFbaE0UXsRlg7hU4FjekKU4eyAih5T8nJuNZT1nNsskXpxmeqSK9UzkBl6UgRlnKc8hz8IEqOw==}
     hasBin: true
 
-  node-releases@2.0.70:
-    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
+  node-releases@2.0.71:
+    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
     engines: {node: '>=18'}
 
   normalize-path@3.0.0:
@@ -3892,8 +3892,8 @@ packages:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
     engines: {node: '>=11.0.0'}
 
-  schema-utils@4.8.7:
-    resolution: {integrity: sha512-TL0+BLZQMYoG5cSl7jn7SnQKYXMZPrffVBvvQHI47awo/mYo708xdEepGvK6LZ+Y1in9lo7EfcrO7R//OQifZQ==}
+  schema-utils@4.8.8:
+    resolution: {integrity: sha512-wwFYd8/1KlKvV3MV5zGIr0EjWXyex+2OMrtQSDmhtQDLOYeTpW03esDLL5gYpkSeu8umKhz/0yn5XeO5LHV60g==}
     engines: {node: '>= 10.13.0'}
     hasBin: true
     peerDependencies:
@@ -4056,14 +4056,14 @@ packages:
       loader-utils:
         optional: true
 
-  tsdown@0.23.12:
-    resolution: {integrity: sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==}
+  tsdown@0.23.13:
+    resolution: {integrity: sha512-7xwZtXbEtvHYRJw72asmg1y3Z4Yv+4g6j6ASt4lfudkyHYOBAXno7AgXxVZZtDV1VP2AesKEKpBsi3UE3rUgrg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.12
-      '@tsdown/exe': 0.23.12
+      '@tsdown/css': 0.23.13
+      '@tsdown/exe': 0.23.13
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -4269,12 +4269,12 @@ packages:
   weak-lru-cache@1.2.3:
     resolution: {integrity: sha512-pF0uTATIDYJFeEX4GDD5zjOe2jU9EJbBRcpcGPonUcao7eSp2hl6VA0b2Ims9jisMX33x6zgnozvaBCEsXNGPw==}
 
-  webpack-cli@7.3.3:
-    resolution: {integrity: sha512-oAceugsrptqM8+nPAfIh0MNBAbdm16PnH/+cOoLn1i9LZZU7jztYiqpcQm+ixlM/8lNCNtUPRdg9hYgLdwklsw==}
+  webpack-cli@7.3.4:
+    resolution: {integrity: sha512-YiCy3FxHtJVDLkEWNuwrmHH+vtGc+XDEpNcZc2jjvYhu6t6npj/tG73/o2dyYIODIbED3XabfIzsW49UzkJa2A==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
-      '@bomb.sh/tab': ^0.0.22 || ^0.0.23
+      '@bomb.sh/tab': ~0.0.22
       js-yaml: ^4.0.0 || ^5.0.0
       json5: ^2.2.3
       toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -4303,8 +4303,8 @@ packages:
     resolution: {integrity: sha512-OjcooOB+EABwfODAWGMN+SU8RLET9q1maeasrRq1gHprkMwRV0N6xwEOrZsHyZPuNFBaY6StBn9TZUIOgXPHig==}
     engines: {node: '>=10.13.0'}
 
-  webpack@5.114.3:
-    resolution: {integrity: sha512-ydyrUjY9m0h30gKmcOnVf92RpOWejh+e+t81HrPlTIKgRNsh3pxr2HKTaq0aNQkVjakHYpLxL2KwvH27V2fNhQ==}
+  webpack@5.114.4:
+    resolution: {integrity: sha512-GxrIRtYblZdYnP29h0N/WMG10+2E4vqrsEJV60VPKFitXF4xfUlFF4I9KZviOe1YzNHrIME4Q2N8tIfcCAWw4g==}
     engines: {node: '>=10.13.0'}
     hasBin: true
     peerDependencies:
@@ -4387,8 +4387,6 @@ snapshots:
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
       tslib: 2.9.1
-    optionalDependencies:
-      '@emnapi/runtime': 2.0.0-beta.3
     optional: true
 
   '@emnapi/runtime@2.0.0-beta.3':
@@ -4702,12 +4700,16 @@ snapshots:
       '@farmfe/core-win32-ia32-msvc': 2.0.2
       '@farmfe/core-win32-x64-msvc': 2.0.2
     transitivePeerDependencies:
+      - '@types/node'
       - bufferutil
       - less
+      - lightningcss
       - sass
       - sass-embedded
       - stylus
       - sugarss
+      - supports-color
+      - terser
       - utf-8-validate
 
   '@farmfe/plugin-replace-dirname-darwin-arm64@2.0.0':
@@ -4812,10 +4814,10 @@ snapshots:
   '@lmdb/lmdb-win32-x64@2.8.5':
     optional: true
 
-  '@lumirelle/code-style@0.2.0-beta.9(oxfmt@0.84.0)(oxlint@1.99.0)(typescript@7.1.2)':
+  '@lumirelle/code-style@0.2.0-beta.10(oxfmt@0.84.0)(oxlint@1.99.0)(typescript@7.1.2)':
     dependencies:
       '@oxlint-flat-config/composer': 0.3.1(oxlint-flat-config@0.4.0(oxlint@1.99.0))(oxlint@1.99.0)
-      '@vue/content-mapper': 4.0.0-alpha.19(typescript@7.1.2)
+      '@vue/content-mapper': 4.0.0-alpha.20(typescript@7.1.2)
       oxfmt: 0.84.0
       oxlint: 1.99.0
       oxlint-flat-config: 0.4.0(oxlint@1.99.0)
@@ -4827,16 +4829,16 @@ snapshots:
   '@mdit-vue/plugin-component@4.0.0':
     dependencies:
       '@mdit-vue/types': 4.0.0
-      markdown-it: 15.2.1
+      markdown-it: 15.2.2
 
   '@mdit-vue/plugin-sfc@4.0.0':
     dependencies:
       '@mdit-vue/types': 4.0.0
-      markdown-it: 15.2.1
+      markdown-it: 15.2.2
 
   '@mdit-vue/types@4.0.0':
     dependencies:
-      markdown-it: 15.2.1
+      markdown-it: 15.2.2
 
   '@mischnic/json-sourcemap@0.1.1':
     dependencies:
@@ -5048,6 +5050,7 @@ snapshots:
       '@parcel/utils': 2.16.4
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/cache@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5057,8 +5060,6 @@ snapshots:
       '@parcel/logger': 2.16.4
       '@parcel/utils': 2.16.4
       lmdb: 2.8.5
-    optionalDependencies:
-      '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
       - napi-wasm
 
@@ -5070,6 +5071,7 @@ snapshots:
     dependencies:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/config-default@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))(@swc/helpers@0.5.17)':
@@ -5108,6 +5110,7 @@ snapshots:
       '@parcel/transformer-react-refresh-wrap': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/transformer-svg': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@swc/helpers'
       - napi-wasm
 
   '@parcel/core@2.16.4(@swc/helpers@0.5.17)':
@@ -5138,6 +5141,7 @@ snapshots:
       nullthrows: 1.1.1
       semver: 7.8.6
     transitivePeerDependencies:
+      - '@swc/helpers'
       - napi-wasm
 
   '@parcel/diagnostic@2.16.4':
@@ -5183,6 +5187,7 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/node-resolver-core@3.7.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5208,6 +5213,7 @@ snapshots:
       lightningcss: 1.33.0
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/optimizer-html@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5216,6 +5222,7 @@ snapshots:
       '@parcel/rust': 2.16.4
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/optimizer-image@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5235,6 +5242,7 @@ snapshots:
       '@parcel/rust': 2.16.4
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/optimizer-swc@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))(@swc/helpers@0.5.17)':
@@ -5246,6 +5254,8 @@ snapshots:
       '@swc/core': 1.16.32(@swc/helpers@0.5.17)
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
+      - '@swc/helpers'
       - napi-wasm
 
   '@parcel/package-manager@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))(@swc/helpers@0.5.17)':
@@ -5261,6 +5271,7 @@ snapshots:
       '@swc/core': 1.16.32(@swc/helpers@0.5.17)
       semver: 7.8.6
     transitivePeerDependencies:
+      - '@swc/helpers'
       - napi-wasm
 
   '@parcel/packager-css@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5272,6 +5283,7 @@ snapshots:
       lightningcss: 1.33.0
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/packager-html@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5281,6 +5293,7 @@ snapshots:
       '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/packager-js@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5294,12 +5307,14 @@ snapshots:
       globals: 13.24.0
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/packager-raw@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/packager-svg@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5309,18 +5324,21 @@ snapshots:
       '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/packager-wasm@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/plugin@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
       '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/profiler@2.16.4':
@@ -5329,10 +5347,6 @@ snapshots:
       '@parcel/events': 2.16.4
       '@parcel/types-internal': 2.16.4
       chrome-trace-event: 1.0.4
-    optionalDependencies:
-      '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
-    transitivePeerDependencies:
-      - napi-wasm
 
   '@parcel/reporter-cli@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
@@ -5342,6 +5356,7 @@ snapshots:
       chalk: 4.1.2
       term-size: 2.2.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/reporter-dev-server@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5351,6 +5366,7 @@ snapshots:
       '@parcel/source-map': 2.1.1
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/reporter-tracer@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5360,6 +5376,7 @@ snapshots:
       chrome-trace-event: 1.0.4
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/resolver-default@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5375,6 +5392,7 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/runtime-js@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5384,6 +5402,7 @@ snapshots:
       '@parcel/utils': 2.16.4
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/runtime-rsc@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5393,6 +5412,7 @@ snapshots:
       '@parcel/utils': 2.16.4
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/runtime-service-worker@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5401,6 +5421,7 @@ snapshots:
       '@parcel/utils': 2.16.4
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/rust-darwin-arm64@2.16.4':
@@ -5453,6 +5474,7 @@ snapshots:
       nullthrows: 1.1.1
       semver: 7.8.6
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-css@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5465,6 +5487,7 @@ snapshots:
       lightningcss: 1.33.0
       nullthrows: 1.1.1
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-html@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5473,6 +5496,7 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/rust': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-image@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5507,12 +5531,14 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       json5: 2.2.3
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-node@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-postcss@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5526,6 +5552,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       semver: 7.8.6
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-posthtml@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5533,12 +5560,14 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/utils': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-raw@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
     dependencies:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-react-refresh-wrap@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5548,6 +5577,7 @@ snapshots:
       '@parcel/utils': 2.16.4
       react-refresh: 0.16.0
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/transformer-svg@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))':
@@ -5556,6 +5586,7 @@ snapshots:
       '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
       '@parcel/rust': 2.16.4
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/types-internal@2.16.4':
@@ -5570,6 +5601,7 @@ snapshots:
       '@parcel/types-internal': 2.16.4
       '@parcel/workers': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
+      - '@parcel/core'
       - napi-wasm
 
   '@parcel/utils@2.16.4':
@@ -5650,8 +5682,6 @@ snapshots:
       '@parcel/types-internal': 2.16.4
       '@parcel/utils': 2.16.4
       nullthrows: 1.1.1
-    optionalDependencies:
-      '@parcel/types': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.17))
     transitivePeerDependencies:
       - napi-wasm
 
@@ -6117,7 +6147,7 @@ snapshots:
       '@vue/compiler-core': 3.5.48
       '@vue/shared': 3.5.48
 
-  '@vue/content-mapper@4.0.0-alpha.19(typescript@7.1.2)':
+  '@vue/content-mapper@4.0.0-alpha.20(typescript@7.1.2)':
     dependencies:
       '@mdit-vue/plugin-component': 4.0.0
       '@mdit-vue/plugin-sfc': 4.0.0
@@ -6125,7 +6155,7 @@ snapshots:
       '@vue/shared': 3.5.48
       alien-signals: 3.2.1
       entities: 7.0.1
-      markdown-it: 15.2.1
+      markdown-it: 15.2.2
       markdown-it-container: 4.0.0
       muggle-string: 1.0.6
       path-browserify: 1.0.1
@@ -6235,18 +6265,18 @@ snapshots:
 
   acorn@8.19.2: {}
 
-  ajv-formats@3.0.1(ajv@8.20.0):
+  ajv-formats@3.0.1(ajv@8.21.0):
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
 
-  ajv-keywords@5.1.0(ajv@8.20.0):
+  ajv-keywords@5.2.0(ajv@8.21.0):
     dependencies:
-      ajv: 8.20.0
-      fast-deep-equal: 3.1.3
+      ajv: 8.21.0
+      fast-deep-equal: 3.1.5
 
-  ajv@8.20.0:
+  ajv@8.21.0:
     dependencies:
-      fast-deep-equal: 3.1.3
+      fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
@@ -6295,8 +6325,8 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.514
-      node-releases: 2.0.70
+      electron-to-chromium: 1.5.515
+      node-releases: 2.0.71
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   buffer-from@1.1.2: {}
@@ -6403,6 +6433,8 @@ snapshots:
       finalhandler: 1.1.2(supports-color@8.1.1)
       parseurl: 1.3.3
       utils-merge: 1.0.1
+    transitivePeerDependencies:
+      - supports-color
 
   consola@3.4.2: {}
 
@@ -6550,7 +6582,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  electron-to-chromium@1.5.514: {}
+  electron-to-chromium@1.5.515: {}
 
   emojis-list@3.0.0: {}
 
@@ -6575,12 +6607,12 @@ snapshots:
 
   es-module-lexer@1.7.0: {}
 
-  esbuild-loader@4.5.0(webpack@5.114.3):
+  esbuild-loader@4.5.0(webpack@5.114.4):
     dependencies:
       esbuild: 0.28.2
       get-tsconfig: 4.14.8
       loader-utils: 2.0.4
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
       webpack-sources: 3.8.1
 
   esbuild@0.21.5:
@@ -6693,7 +6725,7 @@ snapshots:
 
   exsolve@1.3.1: {}
 
-  fast-deep-equal@3.1.3: {}
+  fast-deep-equal@3.1.5: {}
 
   fast-glob@3.3.3:
     dependencies:
@@ -6726,6 +6758,8 @@ snapshots:
       parseurl: 1.3.3
       statuses: 1.5.0
       unpipe: 1.0.0
+    transitivePeerDependencies:
+      - supports-color
 
   find-cache-dir@6.0.0:
     dependencies:
@@ -6806,6 +6840,8 @@ snapshots:
       eventemitter3: 4.0.7
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@8.1.1))
       requires-port: 1.0.0
+    transitivePeerDependencies:
+      - debug
 
   human-signals@5.0.0: {}
 
@@ -6980,7 +7016,7 @@ snapshots:
 
   markdown-it-container@4.0.0: {}
 
-  markdown-it@15.2.1:
+  markdown-it@15.2.2:
     dependencies:
       argparse: 3.0.5
       entities: 8.1.0
@@ -7010,12 +7046,12 @@ snapshots:
 
   mimic-fn@4.0.0: {}
 
-  minimizer-webpack-plugin@5.16.2(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack@5.114.3):
+  minimizer-webpack-plugin@5.16.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack@5.114.4):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.3)
+      schema-utils: 4.8.8(webpack@5.114.4)
       terser: 5.51.4
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
     optionalDependencies:
       '@swc/core': 1.16.32(@swc/helpers@0.5.17)
       cssnano: 7.1.9(postcss@8.5.35)
@@ -7098,7 +7134,7 @@ snapshots:
       detect-libc: 2.1.2
     optional: true
 
-  node-releases@2.0.70: {}
+  node-releases@2.0.71: {}
 
   normalize-path@3.0.0: {}
 
@@ -7212,6 +7248,7 @@ snapshots:
       commander: 12.1.0
       get-port: 4.2.0
     transitivePeerDependencies:
+      - '@swc/helpers'
       - napi-wasm
 
   parseurl@1.3.3: {}
@@ -7520,6 +7557,8 @@ snapshots:
       get-tsconfig: 4.14.8
       rollup: 4.71.1
       unplugin-utils: 0.2.5
+    transitivePeerDependencies:
+      - supports-color
 
   rollup@3.30.0:
     optionalDependencies:
@@ -7567,14 +7606,14 @@ snapshots:
 
   sax@1.6.1: {}
 
-  schema-utils@4.8.7(webpack@5.114.3):
+  schema-utils@4.8.8(webpack@5.114.4):
     dependencies:
       '@types/json-schema': 7.0.15
-      ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
-      ajv-keywords: 5.1.0(ajv@8.20.0)
+      ajv: 8.21.0
+      ajv-formats: 3.0.1(ajv@8.21.0)
+      ajv-keywords: 5.2.0(ajv@8.21.0)
     optionalDependencies:
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
 
   scule@1.3.0: {}
 
@@ -7651,11 +7690,11 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  swc-loader@0.2.7(@swc/core@1.16.32(@swc/helpers@0.5.17))(webpack@5.114.3):
+  swc-loader@0.2.7(@swc/core@1.16.32(@swc/helpers@0.5.17))(webpack@5.114.4):
     dependencies:
       '@swc/core': 1.16.32(@swc/helpers@0.5.17)
       '@swc/counter': 0.1.3
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
 
   tapable@2.3.6: {}
 
@@ -7699,17 +7738,17 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  ts-loader@9.6.2(loader-utils@2.0.4)(typescript@7.1.2)(webpack@5.114.3):
+  ts-loader@9.6.2(loader-utils@2.0.4)(typescript@7.1.2)(webpack@5.114.4):
     dependencies:
       chalk: 4.1.2
       picomatch: 4.0.7
       source-map: 0.7.6
       typescript: 7.1.2
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
     optionalDependencies:
       loader-utils: 2.0.4
 
-  tsdown@0.23.12(tsrs@7.1.0)(typescript@7.1.2):
+  tsdown@0.23.13(tsrs@7.1.0)(typescript@7.1.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -7731,6 +7770,7 @@ snapshots:
       - '@volar/typescript'
       - '@vue/language-core'
       - '@yuku-toolchain/wasm'
+      - tsrs
       - vue-tsc
 
   tslib@2.9.1: {}
@@ -7770,6 +7810,7 @@ snapshots:
       postcss: 8.5.35
       typescript: 7.1.2
     transitivePeerDependencies:
+      - jiti
       - tsx
       - yaml
 
@@ -7832,6 +7873,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.2
     transitivePeerDependencies:
+      - '@typescript/typescript6'
       - sass
       - vue
       - vue-sfc-transformer
@@ -7909,14 +7951,14 @@ snapshots:
 
   weak-lru-cache@1.2.3: {}
 
-  webpack-cli@7.3.3(json5@2.2.3)(webpack@5.114.3):
+  webpack-cli@7.3.4(json5@2.2.3)(webpack@5.114.4):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3)
+      webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4)
       webpack-merge: 6.0.1
     optionalDependencies:
       json5: 2.2.3
@@ -7929,7 +7971,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.3):
+  webpack@5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack-cli@7.3.4):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -7942,22 +7984,29 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack@5.114.3)
-      schema-utils: 4.8.7(webpack@5.114.3)
+      minimizer-webpack-plugin: 5.16.3(@swc/core@1.16.32(@swc/helpers@0.5.17))(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(svgo@4.1.0)(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       tapable: 2.3.6
       watchpack: 2.8.1
       webpack-sources: 3.8.1
     optionalDependencies:
-      webpack-cli: 7.3.3(json5@2.2.3)(webpack@5.114.3)
+      webpack-cli: 7.3.4(json5@2.2.3)(webpack@5.114.4)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
+      - '@swc/core'
       - '@swc/css'
       - '@swc/html'
       - clean-css
+      - cssnano
+      - csso
+      - esbuild
       - html-minifier-terser
       - imagemin
+      - lightningcss
+      - postcss
       - sharp
+      - svgo
       - uglify-js
 
   which@2.0.2:

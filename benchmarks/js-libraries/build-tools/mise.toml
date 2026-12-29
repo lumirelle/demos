@@ -2,19 +2,22 @@
 
 [tools]
 node = "latest"
-nub = "latest"
+aube = "latest"
 hyperfine = "latest"
+
+[deps.aube]
+auto = true
 
 [env]
 '_'.path = ['{{config_root}}/node_modules/.bin']
 
 [tasks.fixture]
 description = 'Regenerate src/ from the templates under fixtures/.'
-run = 'nub scripts/generate-fixture.ts'
+run = 'node scripts/generate-fixture.ts'
 
 [tasks.benchmark]
 description = 'Regenerate src/, benchmark the build and check tools, then rewrite results.md.'
-run = 'nub scripts/benchmark.ts'
+run = 'node scripts/benchmark.ts'
 
 [tasks.diagram]
 description = 'Regenerate diagram.svg from scripts/diagram.mjs.'

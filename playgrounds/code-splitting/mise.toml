@@ -5,16 +5,9 @@ monorepo_root = true
 [tools]
 # Environments
 node = 'latest'
-nub = 'latest'
+aube = 'latest'
 
-[hooks.postinstall]
-run = 'nub pm pin'
-
-[deps.nub]
-description = 'Automatically install Node.js dependencies via nub.'
-sources = ['mise.toml', 'mise.lock', 'package.json', 'nub.lock']
-outputs = ['node_modules/']
-run = 'nub install'
+[deps.aube]
 auto = true
 
 [monorepo]
@@ -42,11 +35,11 @@ run = { tasks = ['//vue:build:code-splitting', '//react:build:code-splitting'] }
 
 [tasks.compare]
 description = 'Build every variant and regenerate results.md.'
-run = 'nub scripts/compare-chunks.ts'
+run = 'node scripts/compare-chunks.ts'
 
 [tasks."verify:unused"]
 description = 'Verify manual chunking does not load unused es-toolkit code.'
-run = 'nub scripts/check-unused.ts'
+run = 'node scripts/check-unused.ts'
 
 [tasks.check]
 description = 'Type-check both apps.'

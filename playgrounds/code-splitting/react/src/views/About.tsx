@@ -1,6 +1,6 @@
 import { kebabCase, sum } from 'es-toolkit'
-import { message } from '../modules/message'
-import echarts from '../modules/echarts'
+import { message } from '../modules/message.ts'
+import echarts from '../modules/echarts.ts'
 
 export default function About() {
   const total = sum([1, 2, 3])

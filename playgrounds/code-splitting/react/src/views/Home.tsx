@@ -1,7 +1,7 @@
 import { chunk, sum } from 'es-toolkit'
 import { useState } from 'react'
-import echarts from '../modules/echarts'
-import { formatMessage } from '../modules/message'
+import echarts from '../modules/echarts.ts'
+import { formatMessage } from '../modules/message.ts'
 
 export default function Home() {
   const [count, setCount] = useState(0)
@@ -10,7 +10,7 @@ export default function Home() {
   const total = sum([1, 2, 3])
 
   async function loadLazyModule() {
-    const { message } = await import('../modules/lazy')
+    const { message } = await import('../modules/lazy.ts')
     setLazyMessage(message)
   }
 

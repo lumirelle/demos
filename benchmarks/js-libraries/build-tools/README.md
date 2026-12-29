@@ -77,7 +77,7 @@ and the omit slots means that tool its own bunder or its own transpiler:
 
 ```sh
 mise install
-nub install
+aube install
 mise fixture
 mise benchmark
 mise diagram

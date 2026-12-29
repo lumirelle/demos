@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 
-const Home = lazy(() => import('./views/Home'))
-const About = lazy(() => import('./views/About'))
+const Home = lazy(() => import('./views/Home.tsx'))
+const About = lazy(() => import('./views/About.tsx'))
 
 export default function App() {
   const location = useLocation()

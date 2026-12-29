@@ -113,7 +113,7 @@ The speed bundles are intentionally unminified, while the payload bundles are mi
 
 ```sh
 mise install
-nub install
+aube install
 mise report      # Build, benchmark speed and payload, write results.md
 mise benchmark   # Speed only
 mise size        # Runtime payload only

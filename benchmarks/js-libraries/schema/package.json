@@ -3,17 +3,9 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
-  "packageManager": "nub@0.11.4",
-  "devEngines": {
-    "packageManager": {
-      "name": "nub",
-      "version": "^0.11.4",
-      "onFail": "ignore"
-    }
-  },
   "devDependencies": {
     "@ark/aot": "^3.0.6",
-    "@lumirelle/code-style": "^0.2.0-beta.9",
+    "@lumirelle/code-style": "^0.2.0-beta.10",
     "@types/node": "^22.20.8",
     "arktype": "^3.0.6",
     "esbuild": "^0.28.2",
@@ -22,8 +14,5 @@
     "typescript": "^7.1.2",
     "valibot": "^1.6.0",
     "zod": "^4.6.7"
-  },
-  "allowScripts": {
-    "esbuild": false
   }
 }

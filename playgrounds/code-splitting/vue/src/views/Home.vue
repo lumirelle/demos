@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { chunk, sum } from 'es-toolkit'
 import { ref } from 'vue'
-import echarts from '../modules/echarts'
-import { formatMessage } from '../modules/message'
+import echarts from '../modules/echarts.ts'
+import { formatMessage } from '../modules/message.ts'
 
 const count = ref(0)
 const lazyMessage = ref('')
@@ -10,7 +10,7 @@ const chunked = chunk([1, 2, 3, 4, 5], 2)
 const total = sum([1, 2, 3])
 
 async function loadLazyModule() {
-  const { message } = await import('../modules/lazy')
+  const { message } = await import('../modules/lazy.ts')
   lazyMessage.value = message
 }
 </script>

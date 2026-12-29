@@ -3,50 +3,7 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "nub@0.11.3",
-  "devEngines": {
-    "packageManager": {
-      "name": "nub",
-      "version": "^0.11.3",
-      "onFail": "ignore"
-    }
-  },
-  "workspaces": {
-    "packages": [
-      "vue",
-      "react"
-    ],
-    "catalogs": {
-      "build": {
-        "@vitejs/plugin-react": "^6.3.1",
-        "@vitejs/plugin-vue": "^6.1.1",
-        "vite": "^8.4.1"
-      },
-      "chart": {
-        "echarts": "^6.1.0"
-      },
-      "react": {
-        "@types/react": "^19.3.3",
-        "@types/react-dom": "^19.3.0",
-        "react": "^19.3.1",
-        "react-dom": "^19.3.1",
-        "react-router": "^8.5.3"
-      },
-      "types": {
-        "@types/node": "^22.20.8",
-        "tsrs": "^7.1.0",
-        "typescript": "^7.1.2"
-      },
-      "utils": {
-        "es-toolkit": "^1.53.2"
-      },
-      "vue": {
-        "vue": "^3.5.47",
-        "vue-router": "^5.6.1"
-      }
-    }
-  },
   "devDependencies": {
-    "@lumirelle/code-style": "^0.2.0-beta.9"
+    "@lumirelle/code-style": "^0.2.0-beta.10"
   }
 }

@@ -1,0 +1,6 @@
+minimumReleaseAgeExclude:
+  - '@lumirelle/code-style'
+  - '@vue/content-mapper'
+
+allowBuilds:
+  esbuild: false

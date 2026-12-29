@@ -1,0 +1,47 @@
+packages:
+  - 'bundlers/*'
+
+catalogs:
+  build:
+    '@farmfe/cli': '^2.0.0'
+    '@farmfe/core': '^2.0.2'
+    '@rollup/plugin-swc': '^0.4.1'
+    '@rspack/cli': '^2.3.6'
+    '@rspack/core': '^2.3.6'
+    '@swc/core': '^1.16.30'
+    bun: '1.4.5'
+    esbuild: '^0.28.2'
+    esbuild-loader: '^4.5.0'
+    parcel: '^2.16.4'
+    rolldown: '^1.4.0'
+    rollup: '^4.70.0'
+    rollup-plugin-esbuild: '^6.2.1'
+    swc-loader: '^0.2.7'
+    ts-loader: '^9.6.2'
+    tsdown: '^0.23.7'
+    tsup: '^9.0.0'
+    unbuild: '^3.6.1'
+    vite: '^8.4.1'
+    webpack: '^5.113.0'
+    webpack-cli: '^7.3.3'
+  types:
+    '@types/node': '^22.20.8'
+    tsrs: '^7.1.0'
+    typescript: '^7.1.2'
+
+minimumReleaseAgeExclude:
+  - '@lumirelle/code-style'
+  - '@vue/content-mapper'
+
+# rollup@3.30.0 comes from the existing lockfile via @farmfe/core.
+trustPolicyExclude:
+  - 'rollup@3.30.0'
+
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  bun: true
+  core-js: false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
