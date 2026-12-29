@@ -1,0 +1,36 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+# Each demo owns its lockfiles. Run upgrades in the directory that owns them.
+[upgrade_prs.groups.bundlers-tools]
+dir = 'benchmarks/js-libraries/build-tools'
+tools = ['*']
+
+[upgrade_prs.groups.bundlers-npm]
+dir = 'benchmarks/js-libraries/build-tools'
+npm = ['*']
+bump = true
+breaking = 'separate'
+
+[upgrade_prs.groups.schema-tools]
+dir = 'benchmarks/js-libraries/schema'
+tools = ['*']
+
+[upgrade_prs.groups.schema-npm]
+dir = 'benchmarks/js-libraries/schema'
+npm = ['*']
+bump = true
+breaking = 'separate'
+
+[upgrade_prs.groups.shells-tools]
+dir = 'benchmarks/shells'
+tools = ['*']
+
+[upgrade_prs.groups.code-splitting-tools]
+dir = 'playgrounds/code-splitting'
+tools = ['*']
+
+[upgrade_prs.groups.code-splitting-npm]
+dir = 'playgrounds/code-splitting'
+npm = ['*']
+bump = true
+breaking = 'separate'
