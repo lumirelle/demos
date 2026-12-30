@@ -37,7 +37,7 @@ interface Group {
  * Tools are grouped by what they actually do.
  *
  * The label of each tool follows `tool [underlying bundler] (transpiler)`, and a bracket or parenthesis
- * is dropped when that slot is the tool itself. 
+ * is dropped when that slot is the tool itself.
  */
 const groups: Group[] = [
   {

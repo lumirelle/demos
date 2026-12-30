@@ -114,4 +114,3 @@ For compiled Zod the compiler lives inside the `zod` package, so this table cann
 - `zod` and Valibot clone or otherwise build output objects in their parse APIs; ArkType returns its validated output through its callable API. The boolean `check` rows are the most directly comparable speed metric.
 - The `parse` rows for ArkType are its native callable result API; Zod and Valibot use `safeParse`, which is their non-throwing result API.
 - All numbers are machine-specific. Compare ratios between rows, not absolute nanoseconds across hosts.
-
