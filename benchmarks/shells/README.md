@@ -1,7 +1,6 @@
 # Shell Benchmark
 
-Compare the startup time of nushell, elvish and xonsh with
-[hyperfine](https://github.com/sharkdp/hyperfine).
+Compare the startup time of nushell, elvish and xonsh with [hyperfine](https://github.com/sharkdp/hyperfine).
 
 These shells are both cross-platform.
 
